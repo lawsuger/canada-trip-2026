@@ -181,7 +181,12 @@ img{display:block;max-width:100%}
   border-radius:11px;background:var(--teal-tint);color:var(--teal)}
 .m-links a.g{background:var(--gold-tint);color:var(--gold)}
 .m-hint{font-size:11px;color:var(--ink-2);text-align:center;padding:4px 18px 0}
+.tripmap{height:320px;border-radius:14px;overflow:hidden;border:1px solid var(--gold-soft);margin:6px 0 4px}
+.leaflet-popup-content{font-family:inherit;font-size:12.5px;line-height:1.5}
+.leaflet-popup-content b{font-size:13.5px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
@@ -193,6 +198,7 @@ img{display:block;max-width:100%}
       <button class="tab" data-s="ab">🏔️ 亞伯達</button>
       <button class="tab" data-s="yk">🌌 黃刀</button>
       <button class="tab" data-s="sea">🌲 西雅圖</button>
+      <button class="tab" data-s="cloth">👕 穿著機票</button>
     </div>
   </div>
 </div>
@@ -520,40 +526,191 @@ img{display:block;max-width:100%}
 
 <!-- ═══════════ 黃刀 ═══════════ -->
 <section class="sec" id="sec-yk">
-  <div class="hero">
-    <img src="images/ab/aurora-1.jpg" alt="Yellowknife">
-    <div class="ov"><h1>黃刀鎮 Yellowknife</h1><div class="sub">8/22–8/24 · 極光之都（白天行程）</div></div>
-  </div>
-  <div class="wrap">
-    <div class="soon">
-      <span class="em">🌌</span>
-      <h3>黃刀白天行程已另做一張卡片</h3>
-      <p>晚上極光團已在地報名，白天景點＋餐廳整理在獨立卡片。<br>這裡之後會整併進來。</p>
-      <p style="margin-top:12px"><a href="https://tinyurl.com/yellowknife2026" target="_blank">👉 先看黃刀白天卡片</a></p>
-    </div>
-  </div>
+<div class="hero"><img src="images/ab/aurora-1.jpg" alt="黃刀鎮 Yellowknife"><div class="ov"><h1>黃刀鎮 Yellowknife</h1><div class="sub">8/22–8/24 · 白天景點全整理（你來排）</div></div></div>
+<div class="wrap">
+<div class="info"><h3>✈️ 交通 · 住宿</h3>
+<div class="kv"><b>到黃刀</b><span>8/22 WS685 卡加利 11:10 → <b class="hi">黃刀 YZF 13:25</b></span></div>
+<div class="kv"><b>離開</b><span>8/24 WS684 黃刀 14:15 → 卡加利（再轉西雅圖）</span></div>
+<div class="kv"><b>住宿</b><span class="hi">待你提供（我信箱查不到黃刀訂房）</span></div>
+<div class="kv"><b>晚上</b><span>極光團已在地報名，這裡只排白天</span></div></div>
+<div class="note red"><h4>⚠️ 卡日期提醒（8/22六 · 8/23日 · 8/24一）</h4><ul>
+<li><b>免費博物館週一休</b> → 只能 8/22 或 8/23 去</li>
+<li>立法議會真人導覽：平日 10:30/13:30/15:30、週日 13:30；週六無</li>
+<li>Ingraham Trail（Cameron Falls/Prelude/Prosperous）要自駕，整合成半日自駕</li>
+<li>8 月黃刀<b>蚊蟲兇</b>，帶防蚊液；Long Lake 沙灘可戲水帶泳衣</li></ul></div>
+
+<div class="h2"><span class="dot"></span>📍 地圖 · 相對位置</div>
+<div class="lead">🔵景點 🟣購物 🟠餐廳 🟢超市 ⚫住宿 · 點標記看名稱，點下面卡片看介紹＋照片</div>
+<div id="map-yk" class="tripmap"></div>
+<div class="h2"><span class="dot"></span>🏞️ 觀光景點 <span class="lead" style="margin:0 0 0 6px">13 個</span></div>
+<div class="gal">
+<div class="g" data-place="yk:oldtownyellowknife"><img loading="lazy" src="images/yk/oldtownyellowknife-1.jpg" alt="舊城區" onerror="this.style.opacity=.15"><div class="gn"><b>舊城區</b><i>Old Town Yellowknife</i><span>黃刀鎮的靈魂：木屋、彩色船屋、水上飛機、藝術家工作室與海鮮小館混在一起，被稱「加拿大最古怪的街區」。適合半天步行漫遊，串</span></div></div>
+<div class="g" data-place="yk:bushpilotsmonument"><img loading="lazy" src="images/yk/bushpilotsmonument-1.jpg" alt="叢林飛行員紀念碑（觀景台）" onerror="this.style.opacity=.15"><div class="gn"><b>叢林飛行員紀念碑（觀景台）</b><i>Bush Pilot&#x27;s Monument</i><span>舊城最佳制高點。爬木階梯上觀景台，可一次看盡 Great Slave Lake 大奴湖、Back Bay、Yellowk</span></div></div>
+<div class="g" data-place="yk:greatslavelakehouseb"><img loading="lazy" src="images/yk/greatslavelakehouseb-1.jpg" alt="大奴湖彩色船屋群" onerror="this.style.opacity=.15"><div class="gn"><b>大奴湖彩色船屋群</b><i>Great Slave Lake Houseboats</i><span>漂在 Yellowknife Bay 上的繽紛船屋，部分可追溯到 1980 年代初，居民夏天划船通勤。從叢林飛行員紀念碑</span></div></div>
+<div class="g" data-place="yk:nwtlegislativeassemb"><img loading="lazy" src="images/yk/nwtlegislativeassemb-1.jpg" alt="西北地方立法議會大樓" onerror="this.style.opacity=.15"><div class="gn"><b>西北地方立法議會大樓</b><i>NWT Legislative Assembly Building</i><span>圓形議事廳＋北極熊皮、原住民藝術陳設，免費。夏季（6/1–8/31）導覽：平日 10:30／13:30／15:30、週日</span></div></div>
+<div class="g" data-place="yk:framelaketrail"><img loading="lazy" src="images/yk/framelaketrail-1.jpg" alt="Frame Lake 環湖步道" onerror="this.style.opacity=.15"><div class="gn"><b>Frame Lake 環湖步道</b><i>Frame Lake Trail</i><span>約 7 公里環湖圈。東半段是鋪面城市步道，串起議會、市政廳、博物館；西半段有岩地與木棧道的北方野趣。家庭可只走東半段輕鬆</span></div></div>
+<div class="g" data-place="yk:sombakecivicplaza"><img loading="lazy" src="images/yk/sombakecivicplaza-1.jpg" alt="Somba K&#x27;e 市民廣場" onerror="this.style.opacity=.15"><div class="gn"><b>Somba K&#x27;e 市民廣場</b><i>Somba K&#x27;e Civic Plaza</i><span>市中心緊鄰 Frame Lake 的市民公園與活動廣場，散步、野餐、看湖景的好去處，可與博物館、議會、Frame Lak</span></div></div>
+<div class="g" data-place="yk:raggedassroad"><img loading="lazy" src="images/yk/raggedassroad-1.jpg" alt="Ragged Ass Road（襤褸屁股路）" onerror="this.style.opacity=.15"><div class="gn"><b>Ragged Ass Road（襤褸屁股路）</b><i>Ragged Ass Road</i><span>黃刀最出名的怪街名，由一位窮到「破屁股」的淘金客命名。老棚屋與新宅並存，路牌本身就是熱門打卡點，順遊舊城時可繞進來。</span></div></div>
+<div class="g" data-place="yk:bristolfreightermonu"><img loading="lazy" src="images/yk/bristolfreightermonu-1.jpg" alt="Bristol 貨機紀念碑" onerror="this.style.opacity=.15"><div class="gn"><b>Bristol 貨機紀念碑</b><i>Bristol Freighter Monument</i><span>架在柱子上的藍色 Bristol 170 貨機，1967 年曾是首架輪式起落架降落北極點的飛機。有短步道、階梯與野餐區，</span></div></div>
+<div class="g" data-place="yk:fredhenneterritorial"><img loading="lazy" src="images/yk/fredhenneterritorial-1.jpg" alt="Fred Henne 地方公園／Long Lake 沙灘" onerror="this.style.opacity=.15"><div class="gn"><b>Fred Henne 地方公園／Long Lake 沙灘</b><i>Fred Henne Territorial Park / Long Lake Beach</i><span>黃刀夏天的白沙戲水勝地。可游泳、野餐、划獨木舟，設有遊樂場、更衣室、洗手間與野餐區。8 月中下旬仍可下水，最適合家庭帶小</span></div></div>
+<div class="g" data-place="yk:cameronfallstrail"><img loading="lazy" src="images/yk/cameronfallstrail-1.jpg" alt="Cameron Falls 步道" onerror="this.style.opacity=.15"><div class="gn"><b>Cameron Falls 步道</b><i>Cameron Falls Trail</i><span>Ingraham Trail 上的招牌瀑布。單程約 20 分鐘走過岩地即達 17 公尺高瀑布；來回約 3 公里、1–1.</span></div></div>
+<div class="g" data-place="yk:preludelaketerritori"><img loading="lazy" src="images/yk/preludelaketerritori-1.jpg" alt="Prelude Lake 地方公園" onerror="this.style.opacity=.15"><div class="gn"><b>Prelude Lake 地方公園</b><i>Prelude Lake Territorial Park</i><span>Ingraham Trail 上最完整的公園，有沙灘可游泳、碼頭、下水坡道與租船。Panoramic Trail 半公里</span></div></div>
+<div class="g" data-place="yk:prosperouslaketerrit"><img loading="lazy" src="images/yk/prosperouslaketerrit-1.jpg" alt="Prosperous Lake 日用區" onerror="this.style.opacity=.15"><div class="gn"><b>Prosperous Lake 日用區</b><i>Prosperous Lake Territorial Park Day Use Area</i><span>Ingraham Trail 上較近市區的日用區，有雙下水坡道與兩座浮動碼頭，適合野餐、划船，也是划往 Tartan R</span></div></div>
+<div class="g" data-place="yk:greatslavelakeboatto"><img loading="lazy" src="images/yk/greatslavelakeboatto-1.jpg" alt="大奴湖遊船（夏季）" onerror="this.style.opacity=.15"><div class="gn"><b>大奴湖遊船（夏季）</b><i>Great Slave Lake Boat Tour</i><span>夏季限定，從舊城碼頭出發遊北美最深湖。North Star Adventures 有約 2 小時融合原住民文化的行程；Y</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>🏛️ 博物館 <span class="lead" style="margin:0 0 0 6px">1 個</span></div>
+<div class="gal">
+<div class="g" data-place="yk:princeofwalesnorther"><img loading="lazy" src="images/yk/princeofwalesnorther-1.jpg" alt="威爾斯親王北方遺產中心（博物館）" onerror="this.style.opacity=.15"><div class="gn"><b>威爾斯親王北方遺產中心（博物館）</b><i>Prince of Wales Northern Heritage Centre</i><span>免費入場的 NWT 旗艦博物館，原住民文化、北方生態、飛行史一次看足，適合闔家與雨天備案。開放：週二三五六日 10:00</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>🛍️ 購物 / Outlet / 必買 <span class="lead" style="margin:0 0 0 6px">4 個</span></div>
+<div class="gal">
+<div class="g" data-place="yk:nwtdiamondjewelleryc"><img loading="lazy" src="images/yk/nwtdiamondjewelleryc-1.jpg" alt="NWT 鑽石中心" onerror="this.style.opacity=.15"><div class="gn"><b>NWT 鑽石中心</b><i>NWT Diamond &amp; Jewellery Centre</i><span>小型展示＋門市，可看在 NWT 開採、切割、拋光的加拿大北方鑽石，並現場選購。電話 (867) 920-7108。是黃刀</span></div></div>
+<div class="g" data-place="yk:oldtownglassworks"><img loading="lazy" src="images/yk/oldtownglassworks-1.jpg" alt="Old Town Glassworks（玻璃工坊）" onerror="this.style.opacity=.15"><div class="gn"><b>Old Town Glassworks（玻璃工坊）</b><i>Old Town Glassworks</i><span>把回收玻璃瓶噴砂雕花做成杯器的手作工作室，可 DIY 帶走成品，適合帶小孩體驗的雨天／室內備案，也可買現成品當伴手。去前</span></div></div>
+<div class="g" data-place="yk:shoppersdrugmartyell"><img loading="lazy" src="images/yk/shoppersdrugmartyell-1.jpg" alt="Shoppers Drug Mart 藥妝（黃刀中心店）" onerror="this.style.opacity=.15"><div class="gn"><b>Shoppers Drug Mart 藥妝（黃刀中心店）</b><i>Shoppers Drug Mart – Yellowknife Centre</i><span>市中心藥妝連鎖，附設藥局（處方、成藥、疫苗），也賣零食、日用品、伴手禮，位於 Yellowknife Centre 商場</span></div></div>
+<div class="g" data-place="yk:circlek"><img loading="lazy" src="images/yk/circlek-1.jpg" alt="Circle K 加油站便利店" onerror="this.style.opacity=.15"><div class="gn"><b>Circle K 加油站便利店</b><i>Circle K</i><span>連鎖加油站兼便利商店，租車自駕加油、買飲料零食方便。</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>🍴 餐廳（非中式） <span class="lead" style="margin:0 0 0 6px">9 個</span></div>
+<div class="gal">
+<div class="g" data-place="yk:wildcatcafe"><img loading="lazy" src="images/yk/wildcatcafe-1.jpg" alt="Wildcat Cafe（野貓咖啡館）" onerror="this.style.opacity=.15"><div class="gn"><b>Wildcat Cafe（野貓咖啡館）</b><i>Wildcat Cafe</i><span>1937 年開業、黃刀最老餐廳，原木小屋重現早年礦營風貌，只在夏季營業——正好落在你們 8 月造訪窗口。舊城午餐的地標選</span></div></div>
+<div class="g" data-place="yk:bullocksbistro"><img loading="lazy" src="images/yk/bullocksbistro-1.jpg" alt="Bullock&#x27;s Bistro" onerror="this.style.opacity=.15"><div class="gn"><b>Bullock&#x27;s Bistro</b><i>Bullock&#x27;s Bistro</i><span>黃刀最出名的餐廳之一，招牌是大奴湖現撈鮮魚（白魚、北梭魚等）多種煮法，牆上塗滿旅客簽名。份量大、價位偏高，建議先訂位。你</span></div></div>
+<div class="g" data-place="yk:bullocksbistrox"><div style="height:104px;background:var(--gold-tint);display:flex;align-items:center;justify-content:center;font-size:26px">📍</div><div class="gn"><b>布拉克小館（Bullock&#x27;s Bistro）</b><i>Bullock&#x27;s Bistro</i><span>黃刀最有名的餐廳，舊城區木屋，招牌是大湖現撈白魚/北極紅點鮭（可選煎、炸、燒烤）。氣氛隨性、牆上滿是塗鴉。人氣旺建議訂位</span></div></div>
+<div class="g" data-place="yk:thewildcatcafe"><div style="height:104px;background:var(--gold-tint);display:flex;align-items:center;justify-content:center;font-size:26px">📍</div><div class="gn"><b>野貓咖啡館（Wildcat Cafe）</b><i>The Wildcat Cafe</i><span>1937 年開業、黃刀最古老餐廳，歷史原木小屋是打卡地標。僅夏季營業，2026 時段約週三至週五 12:00–21:00</span></div></div>
+<div class="g" data-place="yk:thewoodyardbrewhouse"><img loading="lazy" src="images/yk/thewoodyardbrewhouse-1.jpg" alt="木料場釀酒吧餐館（The Woodyard Brewhouse &amp; Eatery / NWT Brewing Co）" onerror="this.style.opacity=.15"><div class="gn"><b>木料場釀酒吧餐館（The Woodyard Brewhouse &amp; Eatery / NWT Brewing Co）</b><i>The Woodyard Brewhouse &amp; Eatery</i><span>NWT Brewing 自釀啤酒的 brewpub，舊城區、近大奴湖景觀露臺，供應手工披薩、漢堡等；氣氛輕鬆適合家庭與朋</span></div></div>
+<div class="g" data-place="yk:copperhouseeaterylou"><img loading="lazy" src="images/yk/copperhouseeaterylou-1.jpg" alt="銅屋餐酒館（Copperhouse Eatery + Lounge）" onerror="this.style.opacity=.15"><div class="gn"><b>銅屋餐酒館（Copperhouse Eatery + Lounge）</b><i>Copperhouse Eatery + Lounge</i><span>現代北方風味餐酒館，環境舒適、菜色精緻，適合較正式的家庭晚餐；官網 copperhouse.ca 可查菜單。</span></div></div>
+<div class="g" data-place="yk:theblackknightpub"><img loading="lazy" src="images/yk/theblackknightpub-1.jpg" alt="黑騎士酒吧（The Black Knight Pub）" onerror="this.style.opacity=.15"><div class="gn"><b>黑騎士酒吧（The Black Knight Pub）</b><i>The Black Knight Pub</i><span>市中心蘇格蘭主題老字號酒吧（1997 年營業），供 pub 餐點、有素食選項，TripAdvisor 高排名。適合輕鬆用</span></div></div>
+<div class="g" data-place="yk:sushinorth"><img loading="lazy" src="images/yk/sushinorth-1.jpg" alt="北方壽司（Sushi North）" onerror="this.style.opacity=.15"><div class="gn"><b>北方壽司（Sushi North）</b><i>Sushi North</i><span>市中心日式壽司，是黃刀少見的亞洲料理選擇，捲物與生魚評價佳，可外帶/外送。電話 (867) 669-0001。</span></div></div>
+<div class="g" data-place="yk:birchwoodcoffeek"><img loading="lazy" src="images/yk/birchwoodcoffeek-1.jpg" alt="樺木咖啡（Birchwood Coffee Kǫ̀）" onerror="this.style.opacity=.15"><div class="gn"><b>樺木咖啡（Birchwood Coffee Kǫ̀）</b><i>Birchwood Coffee Kǫ̀</i><span>市中心人氣咖啡館，早午餐、烘焙、輕食，有無麩質選項，適合白天休息補給。舊城區另有分點。</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>🛒 超市 / 雜貨 <span class="lead" style="margin:0 0 0 6px">2 個</span></div>
+<div class="gal">
+<div class="g" data-place="yk:yellowknifecoop"><img loading="lazy" src="images/yk/yellowknifecoop-1.jpg" alt="黃刀合作社超市" onerror="this.style.opacity=.15"><div class="gn"><b>黃刀合作社超市</b><i>Yellowknife Co-op</i><span>在地合作社超市，生鮮、日用品齊全，同址設 Co-op 加油站與便利店（每日 6:00–23:00），採買最方便的據點之一</span></div></div>
+<div class="g" data-place="yk:yourindependentgroce"><img loading="lazy" src="images/yk/yourindependentgroce-1.jpg" alt="Your Independent Grocer（前 Extra Foods）" onerror="this.style.opacity=.15"><div class="gn"><b>Your Independent Grocer（前 Extra Foods）</b><i>Your Independent Grocer</i><span>全國連鎖 Loblaw 系統大型超市，2024 年由 Extra Foods 改名而來，品項與價格穩定；市區另有 50 </span></div></div>
+</div>
+</div>
 </section>
 
 <!-- ═══════════ 西雅圖 ═══════════ -->
 <section class="sec" id="sec-sea">
-  <div class="hero">
-    <img src="images/van/coalharbour-1.jpg" alt="Seattle">
-    <div class="ov"><h1>西雅圖 Seattle</h1><div class="sub">8/24 · Sea-Tac 過一晚</div></div>
-  </div>
-  <div class="wrap">
-    <div class="info">
-      <h3>🏨 住宿 · 轉機</h3>
-      <div class="kv"><b>住宿</b><span>Residence Inn by Marriott Seattle Sea-Tac Airport（機場旁）</span></div>
-      <div class="kv"><b>行程</b><span>8/24 黃刀飛抵 → Sea-Tac 過夜 → 8/25 飛上海</span></div>
-    </div>
-    <div class="soon">
-      <span class="em">🌲</span>
-      <h3>西雅圖景點總覽整理中</h3>
-      <p>先照舊，之後補完整（Pike Place 市場、太空針塔、水岸、波音展館等）當參考。</p>
-    </div>
-  </div>
+<div class="hero"><img src="images/sea/spaceneedle-1.jpg" alt="西雅圖 Seattle"><div class="ov"><h1>西雅圖 Seattle</h1><div class="sub">8/24–8/28 · 景點/球賽/Outlet/美食</div></div></div>
+<div class="wrap">
+<div class="info"><h3>✈️ 交通 · 住宿</h3>
+<div class="kv"><b>到西雅圖</b><span>8/24 WS684 黃刀 14:15→卡加利，轉 WS1552 → <b class="hi">西雅圖 SEA 18:45</b></span></div>
+<div class="kv"><b>住宿</b><span>Residence Inn by Marriott <b>Sea-Tac Airport</b>（機場旁，8/24–28）</span></div>
+<div class="kv"><b>離開</b><span class="hi">8/28 長榮 BR0023 西雅圖 00:50 起飛 → 桃園（凌晨機！）</span></div>
+<div class="kv"><b>玩幾天</b><span>整整 8/25、8/26、8/27 三天</span></div></div>
+<div class="poll" style="border-color:#c0392b;box-shadow:0 4px 16px rgba(192,57,43,.14)">
+<div class="poll-h" style="color:#c0392b"><span class="em">⚾</span>看水手 Mariners 球賽</div>
+<div class="poll-note">T-Mobile Park · 8/24–26 主場對費城人；<b>8/27 沒有主場</b>（改逛 Outlet）</div>
+<ul style="list-style:none;padding-left:2px"><li>【球賽總整理｜給修哥 8/24–8/28 這幾天】水手隊 8/24(一)、8/25(二)、8/26(三) 在 T-Mobile Park 主場三連戰對『費城費城人(Philadelphia Phillies)』。開賽時間：8/25 晚間 6:40 PM、8/26 白天 1:10 PM(日場，看完還有半天可逛)。8/24(一) 為傍晚場(約 6:40 PM，確切時間出發前再確認)。</li><li>⚠️ 重要：8/27(四) 水手『沒有主場比賽』(移動日)，8/28(五) 是客場作客多倫多藍鳥。所以你想在西雅圖看球，要鎖定 8/25 或 8/26；8/27 當天可改排 Outlet/Woodinville 酒鄉/購物行程。</li><li>【怎麼買票】① 官方最穩：MLB.com 水手官網(mlb.com/mariners/tickets) 或『MLB Ballpark』App(手機電子票)，原價入手。② Ticketmaster 是官方合作售票。③ 轉售平台 SeatGeek / Vivid Seats / StubHub 可比價(有時比原價低)。查到的入門票價約 US$22–29 起(視座位與對戰浮動)。建議先在官方看座位圖，再到轉售平台比價。</li><li>【看球提醒】球場地址 1250 First Ave S；開賽前 90 分鐘開放入口(T-Mobile Pen 區提前 2 小時)。8/25 是晚場、西雅圖八月傍晚偏涼，帶件薄外套。球場有清包政策，隨身包有尺寸限制，帶小包較省事。日場(8/26 13:10)防曬帽/太陽眼鏡帶著。</li><li>【藥妝/保健品必買】維他命、魚油、保健品最划算在『Costco(Kirkland Signature)』— 魚油、綜合維他命、維他命D、CoQ10、葉黃素，量大便宜(需會員卡)。小量購買可找連鎖藥妝 Walgreens/CVS，或西雅圖本地連鎖 Bartell Drugs(市中心多分店，出發前用 App 查最近門市)。</li><li>【購物省錢/稅務】西雅圖屬華盛頓州，市區消費稅約 10.25%(無州所得稅但有銷售稅)。名牌折扣主力在 Seattle Premium Outlets(Tulalip，北方約 40 分鐘車程)；市區精品逛 Nordstrom 旗艦(500 Pine St) + 撿便宜 Nordstrom Rack。Outlet 與 Woodinville 酒鄉都建議開車前往。</li><li>【行程串法建議】8/25 白天逛市區(派克市場/Fran&#x27;s/創始星巴克/Nordstrom)→ 晚上 6:40 看球；8/26 中午 1:10 看日場 → 傍晚逛 University Village 或市區；8/27(無球賽) 整天衝 Seattle Premium Outlets 或 Woodinville 酒鄉 + 順路 Costco 補保健品。REI 旗艦店你(三鐵/HYROX)一定要留時間逛。</li></ul>
+<div class="poll-foot"><span>1250 First Ave S · 官網 mlb.com/mariners/tickets</span><a href="https://www.mlb.com/mariners/tickets" target="_blank" rel="noopener" style="color:#c0392b;font-weight:700;text-decoration:none">🎟️ 買票</a></div></div>
+<div class="h2"><span class="dot"></span>📍 地圖 · 相對位置</div>
+<div class="lead">🔵景點 🟣購物 🟠餐廳 🟢超市 ⚫住宿 · 點標記看名稱，點下面卡片看介紹＋照片</div>
+<div id="map-sea" class="tripmap"></div>
+<div class="h2"><span class="dot"></span>🏞️ 觀光景點 <span class="lead" style="margin:0 0 0 6px">22 個</span></div>
+<div class="gal">
+<div class="g" data-place="sea:pikeplacemarket"><img loading="lazy" src="images/sea/pikeplacemarket-1.jpg" alt="派克市場" onerror="this.style.opacity=.15"><div class="gn"><b>派克市場</b><i>Pike Place Market</i><span>百年公共市場，飛魚拋魚秀、花攤、小農與小吃聚集，市區必訪核心。約 8:00–18:00（週日至 17:00）</span></div></div>
+<div class="g" data-place="sea:spaceneedle"><img loading="lazy" src="images/sea/spaceneedle-1.jpg" alt="太空針塔" onerror="this.style.opacity=.15"><div class="gn"><b>太空針塔</b><i>Space Needle</i><span>城市地標觀景塔，有玻璃地板旋轉層 The Loupe；建議先網路買時段票，可搭 CityPASS</span></div></div>
+<div class="g" data-place="sea:chihulygardenandglas"><img loading="lazy" src="images/sea/chihulygardenandglas-1.jpg" alt="奇胡利玻璃藝術園" onerror="this.style.opacity=.15"><div class="gn"><b>奇胡利玻璃藝術園</b><i>Chihuly Garden and Glass</i><span>玻璃大師 Dale Chihuly 的花園＋溫室展，緊鄰太空針，色彩繽紛超好拍，親子友善</span></div></div>
+<div class="g" data-place="sea:seattlegreatwheel"><img loading="lazy" src="images/sea/seattlegreatwheel-1.jpg" alt="西雅圖大摩天輪" onerror="this.style.opacity=.15"><div class="gn"><b>西雅圖大摩天輪</b><i>Seattle Great Wheel</i><span>海濱 57 號碼頭摩天輪，封閉車廂可俯瞰艾略特灣與市區天際線；約 11:00–21:00</span></div></div>
+<div class="g" data-place="sea:waterfrontpier57"><img loading="lazy" src="images/sea/waterfrontpier57-1.jpg" alt="57 號碼頭／海濱區" onerror="this.style.opacity=.15"><div class="gn"><b>57 號碼頭／海濱區</b><i>Waterfront / Pier 57</i><span>重整後的海濱步道，含摩天輪、旋轉木馬、餐廳與紀念品，適合傍晚散步</span></div></div>
+<div class="g" data-place="sea:overlookwalk"><img loading="lazy" src="images/sea/overlookwalk-1.jpg" alt="眺望步道" onerror="this.style.opacity=.15"><div class="gn"><b>眺望步道</b><i>Overlook Walk</i><span>2024–2025 新開放的行人天橋公園，把派克市場無縫接到海濱，含 25 呎水母塔遊具與觀景平台，免費</span></div></div>
+<div class="g" data-place="sea:mopopmuseumofpopcult"><img loading="lazy" src="images/sea/mopopmuseumofpopcult-1.jpg" alt="流行文化博物館" onerror="this.style.opacity=.15"><div class="gn"><b>流行文化博物館</b><i>MoPOP (Museum of Pop Culture)</i><span>音樂／科幻／電玩流行文化博物館，Frank Gehry 波浪金屬建築，青少年最愛</span></div></div>
+<div class="g" data-place="sea:themuseumofflight"><img loading="lazy" src="images/sea/themuseumofflight-1.jpg" alt="波音飛行博物館" onerror="this.style.opacity=.15"><div class="gn"><b>波音飛行博物館</b><i>The Museum of Flight</i><span>全球最大民營航空博物館，可登空軍一號、協和號、747；航空迷必去。離市區約 20 分車程，需開車</span></div></div>
+<div class="g" data-place="sea:gumwall"><img loading="lazy" src="images/sea/gumwall-1.jpg" alt="口香糖牆" onerror="this.style.opacity=.15"><div class="gn"><b>口香糖牆</b><i>Gum Wall</i><span>派克市場下方磚牆貼滿口香糖，獵奇打卡點，免費，就在市場旁順遊</span></div></div>
+<div class="g" data-place="sea:kerrypark"><img loading="lazy" src="images/sea/kerrypark-1.jpg" alt="凱瑞公園" onerror="this.style.opacity=.15"><div class="gn"><b>凱瑞公園</b><i>Kerry Park</i><span>皇后安妮山最經典天際線觀景點，太空針＋雷尼爾山同框，黃昏／夜景最美，免費</span></div></div>
+<div class="g" data-place="sea:ballardlockshirammch"><img loading="lazy" src="images/sea/ballardlockshirammch-1.jpg" alt="巴拉德船閘" onerror="this.style.opacity=.15"><div class="gn"><b>巴拉德船閘</b><i>Ballard Locks (Hiram M. Chittenden Locks)</i><span>船閘＋魚梯看鮭魚洄游（夏末正是季節）＋植物園，免費；約 7:00–21:00</span></div></div>
+<div class="g" data-place="sea:fremonttroll"><img loading="lazy" src="images/sea/fremonttroll-1.jpg" alt="費利蒙巨魔" onerror="this.style.opacity=.15"><div class="gn"><b>費利蒙巨魔</b><i>Fremont Troll</i><span>橋下水泥巨魔雕塑抓著一台真車，免費打卡，Fremont 文青區順遊</span></div></div>
+<div class="g" data-place="sea:olympicsculpturepark"><img loading="lazy" src="images/sea/olympicsculpturepark-1.jpg" alt="奧林匹克雕塑公園" onerror="this.style.opacity=.15"><div class="gn"><b>奧林匹克雕塑公園</b><i>Olympic Sculpture Park</i><span>西雅圖藝術博物館（SAM）經營的免費戶外雕塑公園，沿海濱散步看大型裝置藝術</span></div></div>
+<div class="g" data-place="sea:seattlecenter"><img loading="lazy" src="images/sea/seattlecenter-1.jpg" alt="西雅圖中心" onerror="this.style.opacity=.15"><div class="gn"><b>西雅圖中心</b><i>Seattle Center</i><span>74 英畝文化園區，太空針、Chihuly、MoPOP、科學中心、國際噴泉都在此，家庭可安排半天</span></div></div>
+<div class="g" data-place="sea:amazonspheres"><img loading="lazy" src="images/sea/amazonspheres-1.jpg" alt="亞馬遜球體溫室" onerror="this.style.opacity=.15"><div class="gn"><b>亞馬遜球體溫室</b><i>Amazon Spheres</i><span>⚠️ 亞馬遜總部玻璃球溫室，公眾僅每月第一、三個週六開放且需線上預約——8/24–28 為平日無法入內，只能外觀拍照</span></div></div>
+<div class="g" data-place="sea:discoverypark"><img loading="lazy" src="images/sea/discoverypark-1.jpg" alt="探索公園" onerror="this.style.opacity=.15"><div class="gn"><b>探索公園</b><i>Discovery Park</i><span>西雅圖最大自然公園，海崖燈塔步道看普吉灣，適合健行放風；需開車</span></div></div>
+<div class="g" data-place="sea:alkibeach"><img loading="lazy" src="images/sea/alkibeach-1.jpg" alt="阿爾凱海灘" onerror="this.style.opacity=.15"><div class="gn"><b>阿爾凱海灘</b><i>Alki Beach</i><span>西西雅圖沙灘，迷你自由女神像，隔灣看市區天際線，夏末傍晚很舒服；需開車或搭水上巴士</span></div></div>
+<div class="g" data-place="sea:bainbridgeislandferr"><img loading="lazy" src="images/sea/bainbridgeislandferr-1.jpg" alt="班橋島渡輪（柯爾曼碼頭 52 號）" onerror="this.style.opacity=.15"><div class="gn"><b>班橋島渡輪（柯爾曼碼頭 52 號）</b><i>Bainbridge Island Ferry (Colman Dock, Pier 52)</i><span>搭華州渡輪去 Bainbridge 島，單程約 35 分，甲板看天際線與海景，CP 值極高的家庭行程</span></div></div>
+<div class="g" data-place="sea:starbucksreserveroas"><img loading="lazy" src="images/sea/starbucksreserveroas-1.jpg" alt="星巴克臻選烘焙工坊" onerror="this.style.opacity=.15"><div class="gn"><b>星巴克臻選烘焙工坊</b><i>Starbucks Reserve Roastery</i><span>⚠️ 已於 2025/9/25 永久歇業，不用排入行程；想朝聖星巴克改去派克市場一號店</span></div></div>
+<div class="g" data-place="sea:pacificsciencecenter"><img loading="lazy" src="images/sea/pacificsciencecenter-1.jpg" alt="太平洋科學中心" onerror="this.style.opacity=.15"><div class="gn"><b>太平洋科學中心</b><i>Pacific Science Center</i><span>親子科學中心，IMAX、蝴蝶館、天文館、動手實驗，就在太空針旁，雨天備案</span></div></div>
+<div class="g" data-place="sea:woodlandparkzoo"><img loading="lazy" src="images/sea/woodlandparkzoo-1.jpg" alt="伍德蘭公園動物園" onerror="this.style.opacity=.15"><div class="gn"><b>伍德蘭公園動物園</b><i>Woodland Park Zoo</i><span>評價高的動物園，半天親子行程；南門另址 750 N 50th St</span></div></div>
+<div class="g" data-place="sea:seattleaquariumocean"><img loading="lazy" src="images/sea/seattleaquariumocean-1.jpg" alt="西雅圖水族館（海洋館）" onerror="this.style.opacity=.15"><div class="gn"><b>西雅圖水族館（海洋館）</b><i>Seattle Aquarium (Ocean Pavilion)</i><span>海濱水族館，2024 新增 Ocean Pavilion 珊瑚三角館，經 Overlook Walk 可從派克市場直接走</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>⚾ 球場 <span class="lead" style="margin:0 0 0 6px">2 個</span></div>
+<div class="gal">
+<div class="g" data-place="sea:tmobilepark"><img loading="lazy" src="images/sea/tmobilepark-1.jpg" alt="T-Mobile 球場（水手隊主場）" onerror="this.style.opacity=.15"><div class="gn"><b>T-Mobile 球場（水手隊主場）</b><i>T-Mobile Park</i><span>MLB 西雅圖水手隊主場；8/24(一)、8/25(二)、8/26(三) 主場對費城人隊，可安排看球，開賽時間與票請上 </span></div></div>
+<div class="g" data-place="sea:tmobileparkseattlema"><div style="height:104px;background:var(--gold-tint);display:flex;align-items:center;justify-content:center;font-size:26px">📍</div><div class="gn"><b>T-Mobile Park（西雅圖水手主場）</b><i>T-Mobile Park (Seattle Mariners)</i><span>水手隊主場。8/24(一)、8/25(二)、8/26(三) 三連戰對費城費城人；8/25 晚間 6:40 開打、8/26</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>🛍️ 購物 / Outlet / 必買 <span class="lead" style="margin:0 0 0 6px">13 個</span></div>
+<div class="gal">
+<div class="g" data-place="sea:originalstarbuckspik"><img loading="lazy" src="images/sea/originalstarbuckspik-1.jpg" alt="星巴克派克市場一號店" onerror="this.style.opacity=.15"><div class="gn"><b>星巴克派克市場一號店</b><i>Original Starbucks (Pike Place)</i><span>最出名的星巴克創始店（1971 起，1976 遷此址），舊版棕色人魚商標，常大排長龍</span></div></div>
+<div class="g" data-place="sea:seattlepremiumoutlet"><img loading="lazy" src="images/sea/seattlepremiumoutlet-1.jpg" alt="Seattle Premium Outlets（圖拉利普 Premium Outlet）" onerror="this.style.opacity=.15"><div class="gn"><b>Seattle Premium Outlets（圖拉利普 Premium Outlet）</b><i>Seattle Premium Outlets (Tulalip)</i><span>Simon 集團大型名牌 Outlet，Nike、Coach、Kate Spade、Polo、Michael Kors </span></div></div>
+<div class="g" data-place="sea:nordstromdowntownsea"><img loading="lazy" src="images/sea/nordstromdowntownsea-1.jpg" alt="Nordstrom 西雅圖旗艦店（總店）" onerror="this.style.opacity=.15"><div class="gn"><b>Nordstrom 西雅圖旗艦店（總店）</b><i>Nordstrom Downtown Seattle (Flagship)</i><span>Nordstrom 發跡地旗艦店，鞋類、服飾、包款齊全，服務與退換貨制度是招牌。就在市中心精華區，逛街購物一次搞定。營業</span></div></div>
+<div class="g" data-place="sea:nordstromrackdowntow"><img loading="lazy" src="images/sea/nordstromrackdowntow-1.jpg" alt="Nordstrom Rack（市中心折扣店）" onerror="this.style.opacity=.15"><div class="gn"><b>Nordstrom Rack（市中心折扣店）</b><i>Nordstrom Rack Downtown Seattle</i><span>Nordstrom 的過季折扣店，同集團商品下殺，撿便宜首選(鞋、包、外套)。⚠️ 官方公布將於 2027 春搬到 60</span></div></div>
+<div class="g" data-place="sea:reiseattleflagshipst"><img loading="lazy" src="images/sea/reiseattleflagshipst-1.jpg" alt="REI 西雅圖旗艦店" onerror="this.style.opacity=.15"><div class="gn"><b>REI 西雅圖旗艦店</b><i>REI Seattle Flagship Store</i><span>全美最大戶外用品店旗艦，店內有攀岩塔、登山露營/三鐵/跑步裝備超齊全。以你(三鐵/馬拉松/HYROX)是必逛點，Gore</span></div></div>
+<div class="g" data-place="sea:amazongo"><img loading="lazy" src="images/sea/amazongo-1.jpg" alt="Amazon Go 無人商店" onerror="this.style.opacity=.15"><div class="gn"><b>Amazon Go 無人商店</b><i>Amazon Go</i><span>拿了就走(Just Walk Out)無人結帳體驗店，感應 App 進場、拿了直接走、自動扣款。當作科技體驗打卡點。⚠️</span></div></div>
+<div class="g" data-place="sea:universityvillage"><img loading="lazy" src="images/sea/universityvillage-1.jpg" alt="University Village 露天購物中心" onerror="this.style.opacity=.15"><div class="gn"><b>University Village 露天購物中心</b><i>University Village</i><span>高質感露天商場，Apple、Room &amp; Board、lululemon、Fran&#x27;s Chocola</span></div></div>
+<div class="g" data-place="sea:chateaustemichellewi"><img loading="lazy" src="images/sea/chateaustemichellewi-1.jpg" alt="Chateau Ste. Michelle 酒莊（Woodinville 酒鄉）" onerror="this.style.opacity=.15"><div class="gn"><b>Chateau Ste. Michelle 酒莊（Woodinville 酒鄉）</b><i>Chateau Ste. Michelle Winery (Woodinville)</i><span>Woodinville 酒鄉地標酒莊，華州最知名品牌之一，可品酒、買酒、逛莊園。整個 Woodinville 有 130</span></div></div>
+<div class="g" data-place="sea:costcowholesaleseatt"><img loading="lazy" src="images/sea/costcowholesaleseatt-1.jpg" alt="Costco 西雅圖 SoDo 倉儲店" onerror="this.style.opacity=.15"><div class="gn"><b>Costco 西雅圖 SoDo 倉儲店</b><i>Costco Wholesale (Seattle SoDo)</i><span>離水手球場最近的 Costco。Kirkland Signature 保健品(魚油、綜合維他命、CoQ10、維他命D)是</span></div></div>
+<div class="g" data-place="sea:pikeplacemarketx"><div style="height:104px;background:var(--gold-tint);display:flex;align-items:center;justify-content:center;font-size:26px">📍</div><div class="gn"><b>派克市場（Pike Place Market）</b><i>Pike Place Market</i><span>西雅圖百年地標市集：飛魚攤、鮮花、農產、手工藝、口香糖牆。買伴手禮、吃海鮮、逛小店一次滿足，也是採買本地咖啡/巧克力/蜂</span></div></div>
+<div class="g" data-place="sea:originalstarbuckspikx"><div style="height:104px;background:var(--gold-tint);display:flex;align-items:center;justify-content:center;font-size:26px">📍</div><div class="gn"><b>第一家星巴克（派克市場創始店）</b><i>Original Starbucks (Pike Place)</i><span>1971 年創始店(舊美人魚 Logo)，咖啡豆、限定城市杯/馬克杯是熱門伴手禮。常大排長龍，早上去人少。☕ 咖啡控必打</span></div></div>
+<div class="g" data-place="sea:theochocolate"><img loading="lazy" src="images/sea/theochocolate-1.jpg" alt="Theo Chocolate 巧克力工廠" onerror="this.style.opacity=.15"><div class="gn"><b>Theo Chocolate 巧克力工廠</b><i>Theo Chocolate</i><span>全美第一家有機+公平貿易巧克力工廠。海鹽焦糖、黑巧克力片、咖啡口味巧克力是招牌伴手禮，現場可買可預約工廠導覽。</span></div></div>
+<div class="g" data-place="sea:franschocolatesdownt"><img loading="lazy" src="images/sea/franschocolatesdownt-1.jpg" alt="Fran&#x27;s Chocolates 精品巧克力（市中心店）" onerror="this.style.opacity=.15"><div class="gn"><b>Fran&#x27;s Chocolates 精品巧克力（市中心店）</b><i>Fran&#x27;s Chocolates (Downtown)</i><span>西雅圖家族經營 40+ 年精品巧克力，鹽味焦糖(Smoked/Grey Salt Caramels)最出名(據傳歐巴馬愛</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>🍴 餐廳（非中式） <span class="lead" style="margin:0 0 0 6px">15 個</span></div>
+<div class="gal">
+<div class="g" data-place="sea:ivarsacresofclams"><img loading="lazy" src="images/sea/ivarsacresofclams-1.jpg" alt="Ivar&#x27;s Acres of Clams（海邊蛤蜊之家）" onerror="this.style.opacity=.15"><div class="gn"><b>Ivar&#x27;s Acres of Clams（海邊蛤蜊之家）</b><i>Ivar&#x27;s Acres of Clams</i><span>西雅圖海濱地標老店，坐落 54 號碼頭看艾略特灣；招牌蛤蜊巧達濃湯、炸魚薯條；旁邊 Fish Bar 外帶窗口更快</span></div></div>
+<div class="g" data-place="sea:pikeplacechowder"><img loading="lazy" src="images/sea/pikeplacechowder-1.jpg" alt="Pike Place Chowder（派克市場巧達濃湯）" onerror="this.style.opacity=.15"><div class="gn"><b>Pike Place Chowder（派克市場巧達濃湯）</b><i>Pike Place Chowder</i><span>拿過 17 座巧達濃湯冠軍、被 Yelp 選為全美最受歡迎菜色；招牌 New England 蛤蜊巧達＋螃蟹濃湯，常排隊</span></div></div>
+<div class="g" data-place="sea:metropolitangrill"><img loading="lazy" src="images/sea/metropolitangrill-1.jpg" alt="Metropolitan Grill（大都會牛排館）" onerror="this.style.opacity=.15"><div class="gn"><b>Metropolitan Grill（大都會牛排館）</b><i>Metropolitan Grill</i><span>西雅圖 1983 年至今的頂級牛排館地標，USDA Prime 到日本 A5 和牛都有；酒單強、氣氛經典，慶祝/宴客首選</span></div></div>
+<div class="g" data-place="sea:elgaucho"><img loading="lazy" src="images/sea/elgaucho-1.jpg" alt="El Gaucho（Belltown 牛排館）" onerror="this.style.opacity=.15"><div class="gn"><b>El Gaucho（Belltown 牛排館）</b><i>El Gaucho</i><span>西北岸老牌高級牛排＋海鮮，桌邊現做的氛圍感十足；跟 Met 齊名的兩大牛排選擇</span></div></div>
+<div class="g" data-place="sea:portagebaycafesouthl"><img loading="lazy" src="images/sea/portagebaycafesouthl-1.jpg" alt="Portage Bay Cafe（South Lake Union 店）" onerror="this.style.opacity=.15"><div class="gn"><b>Portage Bay Cafe（South Lake Union 店）</b><i>Portage Bay Cafe - South Lake Union</i><span>西雅圖有機早午餐名店（1997 至今）；招牌 Seattle Benedict 鋪滿丹金蟹肉，鬆餅/法式吐司可到 Bre</span></div></div>
+<div class="g" data-place="sea:toulousepetitkitchen"><img loading="lazy" src="images/sea/toulousepetitkitchen-1.jpg" alt="Toulouse Petit（紐奧良風早午餐）" onerror="this.style.opacity=.15"><div class="gn"><b>Toulouse Petit（紐奧良風早午餐）</b><i>Toulouse Petit Kitchen &amp; Lounge</i><span>紐奧良法式風味餐酒館，週末早午餐（六日 9:00–14:00）超人氣；靠近太空針塔，逛完可順路</span></div></div>
+<div class="g" data-place="sea:thecrumpetshop"><img loading="lazy" src="images/sea/thecrumpetshop-1.jpg" alt="The Crumpet Shop（英式煎餅老店）" onerror="this.style.opacity=.15"><div class="gn"><b>The Crumpet Shop（英式煎餅老店）</b><i>The Crumpet Shop</i><span>1976 年開業的手工 crumpet（英式煎餅）小店，配茶超療癒；Pike Place 早餐輕食好選擇</span></div></div>
+<div class="g" data-place="sea:biscuitbitchpikeplac"><img loading="lazy" src="images/sea/biscuitbitchpikeplac-1.jpg" alt="Biscuit Bitch（派克市場店）" onerror="this.style.opacity=.15"><div class="gn"><b>Biscuit Bitch（派克市場店）</b><i>Biscuit Bitch - Pike Place</i><span>南方風味比司吉早餐名店，份量爆量、重口味；肉汁比司吉配香腸蛋，排隊人氣店（Belltown 另有 2303 3rd Av</span></div></div>
+<div class="g" data-place="sea:piroshkypiroshky"><img loading="lazy" src="images/sea/piroshkypiroshky-1.jpg" alt="Piroshky Piroshky（俄式手做餡餅）" onerror="this.style.opacity=.15"><div class="gn"><b>Piroshky Piroshky（俄式手做餡餅）</b><i>Piroshky Piroshky</i><span>1992 年在派克市場開業的俄式烤餡餅名攤，鮭魚派、牛肉洋蔥、肉桂捲必買；邊走邊吃的市場經典</span></div></div>
+<div class="g" data-place="sea:dicksdrivein"><img loading="lazy" src="images/sea/dicksdrivein-1.jpg" alt="Dick&#x27;s Drive-In（Capitol Hill 店）" onerror="this.style.opacity=.15"><div class="gn"><b>Dick&#x27;s Drive-In（Capitol Hill 店）</b><i>Dick&#x27;s Drive-In</i><span>1954 年至今的西雅圖平價漢堡老字號，Deluxe 漢堡＋現切薯條＋奶昔銅板價；在地人的深夜靈魂食物</span></div></div>
+<div class="g" data-place="sea:beechershandmadechee"><img loading="lazy" src="images/sea/beechershandmadechee-1.jpg" alt="Beecher&#x27;s Handmade Cheese（手工起司）" onerror="this.style.opacity=.15"><div class="gn"><b>Beecher&#x27;s Handmade Cheese（手工起司）</b><i>Beecher&#x27;s Handmade Cheese</i><span>派克市場玻璃窗前現做起司，招牌『世界最好吃』的 Mac &amp; Cheese 通心粉必點；也買塊 Flagship </span></div></div>
+<div class="g" data-place="sea:salumi"><img loading="lazy" src="images/sea/salumi-1.jpg" alt="Salumi（義式手工醃肉三明治）" onerror="this.style.opacity=.15"><div class="gn"><b>Salumi（義式手工醃肉三明治）</b><i>Salumi</i><span>先鋒廣場名店，自製 salami 與醃肉三明治招牌（名廚 Batali 家族創立）；午餐時段排隊，趁早去</span></div></div>
+<div class="g" data-place="sea:beechershandmadecheex"><div style="height:104px;background:var(--gold-tint);display:flex;align-items:center;justify-content:center;font-size:26px">📍</div><div class="gn"><b>Beecher&#x27;s（SEA 機場店）</b><i>Beecher&#x27;s Handmade Cheese - SEA Airport</i><span>機場內就能吃到 Beecher&#x27;s 招牌通心粉與烤起司三明治，快又高品質，趕飛機前的在地美食；實際登機口位置以</span></div></div>
+<div class="g" data-place="sea:ballardbrewhallseaai"><img loading="lazy" src="images/sea/ballardbrewhallseaai-1.jpg" alt="Ballard Brew Hall（SEA 機場店）" onerror="this.style.opacity=.15"><div class="gn"><b>Ballard Brew Hall（SEA 機場店）</b><i>Ballard Brew Hall - SEA Airport</i><span>機場內坐下來吃的選擇，西北岸精釀啤酒＋煙燻鮭魚抹醬、漢堡、炸魚薯條；位置在 D7 附近</span></div></div>
+<div class="g" data-place="sea:poketothemaxseaairpo"><img loading="lazy" src="images/sea/poketothemaxseaairpo-1.jpg" alt="Poke to the Max（SEA 機場店）" onerror="this.style.opacity=.15"><div class="gn"><b>Poke to the Max（SEA 機場店）</b><i>Poke to the Max - SEA Airport</i><span>來自西雅圖 Hillman City 的夏威夷 poke 蓋飯，新鮮鮪魚＋夏威夷米沙拉，快速健康；位置在 D6 附近</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>🛒 超市 / 雜貨 <span class="lead" style="margin:0 0 0 6px">12 個</span></div>
+<div class="gal">
+<div class="g" data-place="sea:uwajimayaseattle"><img loading="lazy" src="images/sea/uwajimayaseattle-1.jpg" alt="宇和島屋 Uwajimaya（西雅圖旗艦店）" onerror="this.style.opacity=.15"><div class="gn"><b>宇和島屋 Uwajimaya（西雅圖旗艦店）</b><i>Uwajimaya Seattle</i><span>西雅圖最大亞洲超市旗艦店，位在中國城/國際區；生鮮、日韓食材、便當熟食、二樓紀伊國屋書店都在這，消費滿額有停車折抵。每日</span></div></div>
+<div class="g" data-place="sea:uwajimayarenton"><img loading="lazy" src="images/sea/uwajimayarenton-1.jpg" alt="宇和島屋 Uwajimaya（Renton 店）" onerror="this.style.opacity=.15"><div class="gn"><b>宇和島屋 Uwajimaya（Renton 店）</b><i>Uwajimaya Renton</i><span>亞洲超市，離 SeaTac 機場車程約 15 分鐘，回程或住機場周邊要補亞洲食材可來這間</span></div></div>
+<div class="g" data-place="sea:uwajimayabellevue"><img loading="lazy" src="images/sea/uwajimayabellevue-1.jpg" alt="宇和島屋 Uwajimaya（Bellevue 店）" onerror="this.style.opacity=.15"><div class="gn"><b>宇和島屋 Uwajimaya（Bellevue 店）</b><i>Uwajimaya Bellevue</i><span>東湖區 Bellevue 的亞洲超市分店，若行程有到 Bellevue 可順路</span></div></div>
+<div class="g" data-place="sea:hmartseattleballard"><img loading="lazy" src="images/sea/hmartseattleballard-1.jpg" alt="H Mart（西雅圖 Ballard 店）" onerror="this.style.opacity=.15"><div class="gn"><b>H Mart（西雅圖 Ballard 店）</b><i>H Mart Seattle (Ballard)</i><span>韓系大型超市，市區內最近的一間；泡菜、韓式小菜、海鮮、韓式熟食街都齊。每日 8:00–21:30</span></div></div>
+<div class="g" data-place="sea:hmartfederalway"><img loading="lazy" src="images/sea/hmartfederalway-1.jpg" alt="H Mart（Federal Way 店）" onerror="this.style.opacity=.15"><div class="gn"><b>H Mart（Federal Way 店）</b><i>H Mart Federal Way</i><span>離 SeaTac 機場最近的大型韓系超市之一，車程約 15 分鐘；附設美食街。每日 8:00–21:30</span></div></div>
+<div class="g" data-place="sea:hmartbellevue"><img loading="lazy" src="images/sea/hmartbellevue-1.jpg" alt="H Mart（Bellevue 店）" onerror="this.style.opacity=.15"><div class="gn"><b>H Mart（Bellevue 店）</b><i>H Mart Bellevue</i><span>Bellevue 市中心的韓系超市，樓上有韓式餐廳與美食街</span></div></div>
+<div class="g" data-place="sea:wholefoodsmarketsout"><img loading="lazy" src="images/sea/wholefoodsmarketsout-1.jpg" alt="Whole Foods Market（South Lake Union 店）" onerror="this.style.opacity=.15"><div class="gn"><b>Whole Foods Market（South Lake Union 店）</b><i>Whole Foods Market - South Lake Union</i><span>離市區與 Pike Place 步行約 10 分鐘最方便的 Whole Foods；有機生鮮、熟食沙拉吧、伴手禮零食都好</span></div></div>
+<div class="g" data-place="sea:traderjoescapitolhil"><img loading="lazy" src="images/sea/traderjoescapitolhil-1.jpg" alt="Trader Joe&#x27;s（Capitol Hill 店）" onerror="this.style.opacity=.15"><div class="gn"><b>Trader Joe&#x27;s（Capitol Hill 店）</b><i>Trader Joe&#x27;s - Capitol Hill</i><span>離市區最近的 Trader Joe&#x27;s；自有品牌零食、冷凍食品、堅果乾貨最好買，是帶回台灣伴手禮的口袋名單</span></div></div>
+<div class="g" data-place="sea:traderjoesqueenanne"><img loading="lazy" src="images/sea/traderjoesqueenanne-1.jpg" alt="Trader Joe&#x27;s（Queen Anne 店）" onerror="this.style.opacity=.15"><div class="gn"><b>Trader Joe&#x27;s（Queen Anne 店）</b><i>Trader Joe&#x27;s - Queen Anne</i><span>太空針塔 Queen Anne 一帶的分店，逛完太空針/流行文化博物館可順路補貨</span></div></div>
+<div class="g" data-place="sea:qfcbroadwaycapitolhi"><img loading="lazy" src="images/sea/qfcbroadwaycapitolhi-1.jpg" alt="QFC（Capitol Hill Broadway 店）" onerror="this.style.opacity=.15"><div class="gn"><b>QFC（Capitol Hill Broadway 店）</b><i>QFC - Broadway Capitol Hill</i><span>在地 Kroger 系連鎖超市，Capitol Hill 的 Harvard Market 商場內，位置好、開得晚，補日</span></div></div>
+<div class="g" data-place="sea:safewayburien"><img loading="lazy" src="images/sea/safewayburien-1.jpg" alt="Safeway（Burien 店，近 SeaTac）" onerror="this.style.opacity=.15"><div class="gn"><b>Safeway（Burien 店，近 SeaTac）</b><i>Safeway - Burien</i><span>美式主流連鎖超市，離 SeaTac 機場很近，出關/搭機前補水、零食、日用品都方便</span></div></div>
+<div class="g" data-place="sea:safeways164thnearsea"><img loading="lazy" src="images/sea/safeways164thnearsea-1.jpg" alt="Safeway（S 164th 店，SeaTac 機場旁）" onerror="this.style.opacity=.15"><div class="gn"><b>Safeway（S 164th 店，SeaTac 機場旁）</b><i>Safeway - S 164th (near SeaTac)</i><span>SeaTac 機場正旁邊的 Safeway，S 164th 街與 42nd Ave S 交口；郵遞區號請上官網再確認一次</span></div></div>
+</div>
+<div class="h2"><span class="dot"></span>🏨 住宿 <span class="lead" style="margin:0 0 0 6px">1 個</span></div>
+<div class="gal">
+<div class="g" data-place="sea:residenceinnseatac"><div style="height:104px;background:var(--gold-tint);display:flex;align-items:center;justify-content:center;font-size:26px">📍</div><div class="gn"><b>Residence Inn Sea-Tac（住宿）</b><i>Residence Inn by Marriott Seattle Sea-Tac Airport</i><span>你們西雅圖 8/24–8/28 的家（機場旁），Marriott 品牌、有廚房。</span></div></div>
+</div>
+</div>
 </section>
 
+<section class="sec" id="sec-cloth">
+<div class="hero"><img src="images/ab/aurora-1.jpg" alt="穿著"><div class="ov"><h1>穿著 · 機票</h1><div class="sub">三種氣候一次帶齊 · 完整交通</div></div></div><div class="wrap">
+<div class="h2"><span class="dot"></span>👕 三地穿著建議（2026/8）</div>
+<div class="info"><h3>🌊 ① 溫哥華 / 西雅圖（海洋性溫和，最輕鬆的一段）</h3><p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink)">① 溫哥華 / 西雅圖（海洋性溫和，最輕鬆的一段）｜日夜溫度：白天舒服偏暖、傍晚轉涼。溫哥華月底約高溫 22°C（67–83°F 區間）、低溫 14°C（54–63°F）；西雅圖月底約高溫 24.5°C、低溫 13.7°C。8 月是這裡一年最乾爽穩定的季節，晴天多、雨極少。｜穿什麼：標準洋蔥式但層數不用多。白天短袖 T 恤、短褲或洋裝就夠；關鍵是「傍晚一定會降溫」，隨身帶一件薄針織衫、開襟外套或丹寧外套。海邊、渡輪、傍晚散步風涼，多帶一件不會錯。一雙好走的休閒鞋/健走鞋是必備（兩城都很適合走路逛）。｜雨具防曬防蟲：雨機率低，但摺疊傘或輕便防水外套帶著保險（西岸天氣仍可能突然飄雨）。日間紫外線中等，太陽眼鏡＋一般防曬即可。蚊蟲不是問題，免特別準備。這一段基本是三地裡最不需要保暖的。</p></div>
+<div class="info"><h3>🏔 ② 班夫 / 亞伯達洛磯山（日夜溫差最大、高海拔冰原最冷，穿著重點在這裡）</h3><p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink)">② 班夫 / 亞伯達洛磯山（日夜溫差最大、高海拔冰原最冷，穿著重點在這裡）｜日夜溫度：鎮上白天 20–25°C（偶爾衝到 30°C），夜間與清晨驟降到 5–8°C；海拔越高越冷。冰原大道（Icefields Parkway）與哥倫比亞冰原一天內天氣會變好幾次，冰原上實測常只有 7°C 甚至更低，加上風寒體感掉到 1–2°C，夏天照樣可能下雨、下冰雹甚至飄雪。｜穿什麼：徹底的洋蔥式，且務必帶「保暖層＋防風防水外殼」。建議：排汗底層（快乾 T 恤）→ 刷毛或軟殼中層 → 一件輕量羽絨或化纖保暖外套（給清晨/傍晚/冰原）→ 最外層防水防風硬殼（同時擋雨擋風）。上冰原再加毛帽、手套、保暖厚襪。鞋子要防滑防水的健走鞋/登山鞋，別穿涼鞋上冰川。可拆式長褲或健行短褲方便隨溫度增減。｜看冰原/冰川特別提醒：冰川面上一定有冷風，體感比鎮上冷很多，最外層防風防水外套與手套帽子一定要隨身，別因為出發時鎮上很熱就少帶——這是最多遊客踩雷的地方。｜雨具防曬防蟲：防水硬殼兼雨衣兼擋風，一件抵三件。高海拔紫外線很強，SPF 30 以上防曬、太陽眼鏡、寬帽簷帽子務必戴（雪地/冰面反射更曬）。午後陣雨少但仍可能，雨具別省。另注意 8 月洛磯山區可能有野火煙霧飄入，若空氣品質差、又要健行運動，可備 N95 口罩。蚊蟲相對不算大問題。</p></div>
+<div class="info"><h3>🌌 ③ 黃刀鎮（北方，白天涼、早晚更涼，夜看極光最冷且蚊蟲兇）</h3><p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink)">③ 黃刀鎮（北方，白天涼、早晚更涼，夜看極光最冷且蚊蟲兇）｜日夜溫度：白天約 18°C（整體區間約 +8 到 +15°C），夜間掉到 10°C 上下；8 月是這裡一年中相對最暖、又能看到極光的甜蜜點，但正在快速從夏轉秋。｜穿什麼：白天月初還能穿短褲，但一定要配防風外套；越接近傍晚越要加層——長褲、毛衣、輕薄外套是標配。整體仍是洋蔥式，訣竅是「隨時能脫一層」。｜看極光特別提醒：8 月下旬夜晚已恢復 6–8 小時黑暗，極光多在午夜後到凌晨 4–5 點出現，這段在戶外久站不動、體感比白天冷很多。建議：長褲＋保暖厚襪＋刷毛/薄羽絨＋防風外套（windbreaker/風衣），怕冷再加毛帽手套；坐著看可帶毯子。太陽下山後溫度掉很快，寧可多帶一層。｜雨具防曬防蟲：8 月黃刀「蚊蟲很兇」，露營、健行、甚至夜間看極光都務必帶防蚊液，穿包腳趾的鞋＋透氣長褲，樹蔭/濕地區域尤其會被成群叮。雨具帶輕便防水外套即可（也能兼防風）。日間防曬正常準備；重點防護是保暖＋防蚊這兩項。</p></div>
+<div class="info"><h3>🎒 整體提醒（三地共通）：這趟一</h3><p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink)">整體提醒（三地共通）：這趟一次橫跨『溫和海洋→高山冰原→北方極光』三種氣候，行李必須同時裝得下短袖與羽絨。核心公式＝洋蔥式多層＋一件防風防水外套（三地都用得到）＋一件輕量保暖外套（班夫冰原與黃刀夜間必備）＋一雙防水好走的鞋。防曬（尤其班夫高海拔）與防蚊液（尤其黃刀）務必打包。溫度數字為 2026 年 8 月的氣候常態值，實際出發前 3–5 天再看一次即時預報微調（山區與北方變化快）。</p></div>
+<div class="h2 t"><span class="dot"></span>✈️ 完整交通鏈（Gmail 確認）</div>
+<div class="day"><div class="day-b" style="padding-top:6px">
+<div class="stop"><div class="tm">8/15</div><div class="body"><div class="nm">長榮 BR0024</div><div class="de"><b>桃園 TPE → 西雅圖 SEA</b> · 修哥＋竹君先抵西雅圖</div></div></div>
+<div class="stop"><div class="tm">8/16</div><div class="body"><div class="nm">巴士 FlixBus</div><div class="de"><b>西雅圖 07:00 → 溫哥華 Pacific Central</b> · 中午到巴士站會合</div></div></div>
+<div class="stop"><div class="tm">8/18</div><div class="body"><div class="nm">西捷 WS102</div><div class="de"><b>溫哥華 YVR 06:00 → 卡加利 YYC 08:30</b> · 一大早到機場</div></div></div>
+<div class="stop"><div class="tm">8/22</div><div class="body"><div class="nm">西捷 WS685</div><div class="de"><b>卡加利 11:10 → 黃刀 YZF 13:25</b> · 去看極光</div></div></div>
+<div class="stop"><div class="tm">8/24</div><div class="body"><div class="nm">西捷 WS684 + WS1552</div><div class="de"><b>黃刀 14:15→卡加利 16:30，轉 17:50→西雅圖 18:45</b> · 黃刀回西雅圖</div></div></div>
+<div class="stop"><div class="tm">8/28</div><div class="body"><div class="nm">長榮 BR0023</div><div class="de"><b style="color:var(--red);font-weight:700">西雅圖 00:50 → 桃園 04:05（+1）</b> · ★凌晨機 · 修哥回台</div></div></div>
+</div></div>
+<div class="note"><h4>🛋️ 8/28 出發提醒</h4><ul><li><b>去機場前找朋友買長榮/星空聯盟貴賓室名額</b>（修哥指定）</li><li>BR0023 凌晨 00:50 起飛，等於 8/27 深夜就要到機場，當天別排太滿</li><li>國際線建議提前 3 小時報到、SEA 安檢常排隊</li></ul></div>
+</div>
+</section>
 <div class="foot">
   照片為網路搜尋所得，僅供本次家庭旅遊私人參考 · 營業時間／價格以官網為準<br>
   投票即時同步，大家在自己手機點就好 🗳️
@@ -578,6 +735,7 @@ tabs.addEventListener('click',e=>{
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
   document.getElementById('sec-'+b.dataset.s).classList.add('on');
   window.scrollTo(0,0);
+  if(b.dataset.s==='yk')initMap('yk'); if(b.dataset.s==='sea')initMap('sea');
 });
 
 /* ---------- 備用景點相簿 ---------- */
@@ -784,24 +942,143 @@ function closeModal(){_modal.classList.remove('on');document.body.style.overflow
 _modal.addEventListener('click',e=>{if(e.target===_modal)closeModal();});
 function mDots(){const s=document.getElementById('m-strip');document.getElementById('m-dots').textContent=s.children.length>1?('共 '+s.children.length+' 張 · 左右滑看'):'';}
 function openModal(dir,slug){
-  const nm=NAMES[slug]||[slug,''];
-  document.getElementById('m-name').innerHTML=nm[0]+(nm[1]?(' <span class="en">'+nm[1]+'</span>'):'');
-  document.getElementById('m-intro').textContent=INTROS[slug]||'（介紹待補）';
+  let zh,en,intro;
+  if(NAMES[slug]){zh=NAMES[slug][0];en=NAMES[slug][1];intro=INTROS[slug]||'';}
+  else if(typeof PMAP!=='undefined'&&PMAP[slug]){zh=PMAP[slug].zh;en=PMAP[slug].en;intro=PMAP[slug].note;}
+  else{zh=slug;en='';intro='';}
+  document.getElementById('m-name').innerHTML=zh+(en?(' <span class="en">'+en+'</span>'):'');
+  document.getElementById('m-intro').textContent=intro||'（介紹待補）';
   const strip=document.getElementById('m-strip'); strip.innerHTML='';
   for(let i=1;i<=6;i++){const img=document.createElement('img');img.src='images/'+dir+'/'+slug+'-'+i+'.jpg';
     img.onerror=function(){img.remove();mDots();};img.onload=mDots;strip.appendChild(img);}
-  const q=encodeURIComponent((nm[1]||nm[0])+' '+(dir==='van'?'Vancouver':'Canada'));
+  const _city={van:'Vancouver',ab:'Banff Canada',yk:'Yellowknife',sea:'Seattle'}[dir]||'Canada';
+  const q=encodeURIComponent((en||zh)+' '+_city);
   document.getElementById('m-links').innerHTML=
     '<a class="g" href="https://www.google.com/search?tbm=isch&q='+q+'" target="_blank" rel="noopener">🔍 更多照片</a>'+
     '<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">📍 Google 地圖</a>';
   _modal.classList.add('on'); document.body.style.overflow='hidden';
 }
 document.body.addEventListener('click',function(e){
+  const card=e.target.closest('.g[data-place]');
+  if(card){const dp=card.getAttribute('data-place').split(':');openModal(dp[0],dp[1]);return;}
   const img=e.target.closest('.g img, .stop .pic img, .stop .pics img');
   if(!img)return;
-  const m=(img.getAttribute('src')||'').match(/images\/(van|ab)\/([a-z0-9]+)-\d+\.jpg/i);
+  const m=(img.getAttribute('src')||'').match(/images\/(van|ab|yk|sea)\/([a-z0-9]+)-\d+\.jpg/i);
   if(m) openModal(m[1],m[2]);
 });
+const PLACES=[{s:'oldtownyellowknife',r:'yk',zh:"舊城區",en:"Old Town Yellowknife",cat:'景點',note:"黃刀鎮的靈魂：木屋、彩色船屋、水上飛機、藝術家工作室與海鮮小館混在一起，被稱「加拿大最古怪的街區」。適合半天步行漫遊，串起本區大多數景點。",lat:62.45929,lng:-114.36059,ph:1},
+{s:'bushpilotsmonument',r:'yk',zh:"叢林飛行員紀念碑（觀景台）",en:"Bush Pilot's Monument",cat:'景點',note:"舊城最佳制高點。爬木階梯上觀景台，可一次看盡 Great Slave Lake 大奴湖、Back Bay、Yellowknife Bay、彩色船屋群與 Frame Lake。家庭必拍。",lat:62.46486,lng:-114.34919,ph:1},
+{s:'greatslavelakehouseb',r:'yk',zh:"大奴湖彩色船屋群",en:"Great Slave Lake Houseboats",cat:'景點',note:"漂在 Yellowknife Bay 上的繽紛船屋，部分可追溯到 1980 年代初，居民夏天划船通勤。從叢林飛行員紀念碑或舊城水岸即可俯瞰，是黃刀招牌畫面。",lat:62.454,lng:-114.3718,ph:1},
+{s:'princeofwalesnorther',r:'yk',zh:"威爾斯親王北方遺產中心（博物館）",en:"Prince of Wales Northern Heritage Centre",cat:'博物館',note:"免費入場的 NWT 旗艦博物館，原住民文化、北方生態、飛行史一次看足，適合闔家與雨天備案。開放：週二三五六日 10:00–17:00、週四 10:00–20:30、週一休館（8/24 週一去不了，安排在 8/22 或 8/23）。",lat:62.45625,lng:-114.38003,ph:1},
+{s:'nwtlegislativeassemb',r:'yk',zh:"西北地方立法議會大樓",en:"NWT Legislative Assembly Building",cat:'景點',note:"圓形議事廳＋北極熊皮、原住民藝術陳設，免費。夏季（6/1–8/31）導覽：平日 10:30／13:30／15:30、週日 13:30；週六無導覽但可做自助語音導覽（有日文版）。免費停車、輪椅友善。",lat:62.454,lng:-114.3718,ph:1},
+{s:'framelaketrail',r:'yk',zh:"Frame Lake 環湖步道",en:"Frame Lake Trail",cat:'景點',note:"約 7 公里環湖圈。東半段是鋪面城市步道，串起議會、市政廳、博物館；西半段有岩地與木棧道的北方野趣。家庭可只走東半段輕鬆段。",lat:62.4667,lng:-114.40571,ph:1},
+{s:'sombakecivicplaza',r:'yk',zh:"Somba K'e 市民廣場",en:"Somba K'e Civic Plaza",cat:'景點',note:"市中心緊鄰 Frame Lake 的市民公園與活動廣場，散步、野餐、看湖景的好去處，可與博物館、議會、Frame Lake 步道串成一條市區文化路線。",lat:62.45672,lng:-114.37161,ph:1},
+{s:'nwtdiamondjewelleryc',r:'yk',zh:"NWT 鑽石中心",en:"NWT Diamond & Jewellery Centre",cat:'購物',note:"小型展示＋門市，可看在 NWT 開採、切割、拋光的加拿大北方鑽石，並現場選購。電話 (867) 920-7108。是黃刀特色伴手／看門道景點。",lat:62.45338,lng:-114.36713,ph:1},
+{s:'raggedassroad',r:'yk',zh:"Ragged Ass Road（襤褸屁股路）",en:"Ragged Ass Road",cat:'景點',note:"黃刀最出名的怪街名，由一位窮到「破屁股」的淘金客命名。老棚屋與新宅並存，路牌本身就是熱門打卡點，順遊舊城時可繞進來。",lat:62.46061,lng:-114.35263,ph:1},
+{s:'oldtownglassworks',r:'yk',zh:"Old Town Glassworks（玻璃工坊）",en:"Old Town Glassworks",cat:'購物',note:"把回收玻璃瓶噴砂雕花做成杯器的手作工作室，可 DIY 帶走成品，適合帶小孩體驗的雨天／室內備案，也可買現成品當伴手。去前建議先確認當日開放時段。",lat:62.4668,lng:-114.34616,ph:1},
+{s:'bristolfreightermonu',r:'yk',zh:"Bristol 貨機紀念碑",en:"Bristol Freighter Monument",cat:'景點',note:"架在柱子上的藍色 Bristol 170 貨機，1967 年曾是首架輪式起落架降落北極點的飛機。有短步道、階梯與野餐區，近機場，抵達或離開當天順路可停。",lat:62.454,lng:-114.3718,ph:1},
+{s:'fredhenneterritorial',r:'yk',zh:"Fred Henne 地方公園／Long Lake 沙灘",en:"Fred Henne Territorial Park / Long Lake Beach",cat:'景點',note:"黃刀夏天的白沙戲水勝地。可游泳、野餐、划獨木舟，設有遊樂場、更衣室、洗手間與野餐區。8 月中下旬仍可下水，最適合家庭帶小孩放電的白天行程。",lat:62.454,lng:-114.3718,ph:1},
+{s:'cameronfallstrail',r:'yk',zh:"Cameron Falls 步道",en:"Cameron Falls Trail",cat:'景點',note:"Ingraham Trail 上的招牌瀑布。單程約 20 分鐘走過岩地即達 17 公尺高瀑布；來回約 3 公里、1–1.5 小時。小停車場有簡易廁所。家庭健行首選，但需自駕。",lat:62.454,lng:-114.3718,ph:1},
+{s:'preludelaketerritori',r:'yk',zh:"Prelude Lake 地方公園",en:"Prelude Lake Territorial Park",cat:'景點',note:"Ingraham Trail 上最完整的公園，有沙灘可游泳、碼頭、下水坡道與租船。Panoramic Trail 半公里木棧道通兩處觀景台、Nature Trail 三公里環圈，適合家庭半日遊。需自駕。",lat:62.454,lng:-114.3718,ph:1},
+{s:'prosperouslaketerrit',r:'yk',zh:"Prosperous Lake 日用區",en:"Prosperous Lake Territorial Park Day Use Area",cat:'景點',note:"Ingraham Trail 上較近市區的日用區，有雙下水坡道與兩座浮動碼頭，適合野餐、划船，也是划往 Tartan Rapids 的入口。北梭魚、北極茴魚等釣況佳。需自駕。",lat:62.454,lng:-114.3718,ph:1},
+{s:'wildcatcafe',r:'yk',zh:"Wildcat Cafe（野貓咖啡館）",en:"Wildcat Cafe",cat:'餐廳',note:"1937 年開業、黃刀最老餐廳，原木小屋重現早年礦營風貌，只在夏季營業——正好落在你們 8 月造訪窗口。舊城午餐的地標選擇，建議尖峰時段可能要排隊。",lat:62.46722,lng:-114.34743,ph:1},
+{s:'bullocksbistro',r:'yk',zh:"Bullock's Bistro",en:"Bullock's Bistro",cat:'餐廳',note:"黃刀最出名的餐廳之一，招牌是大奴湖現撈鮮魚（白魚、北梭魚等）多種煮法，牆上塗滿旅客簽名。份量大、價位偏高，建議先訂位。你先前查證此店三天都開較穩。",lat:62.46475,lng:-114.3501,ph:1},
+{s:'greatslavelakeboatto',r:'yk',zh:"大奴湖遊船（夏季）",en:"Great Slave Lake Boat Tour",cat:'景點',note:"夏季限定，從舊城碼頭出發遊北美最深湖。North Star Adventures 有約 2 小時融合原住民文化的行程；Yellowknife Outdoor Adventures 有觀光＋炸魚餐船。需事先預約，出發點與時段以業者當日公告為準。",lat:62.454,lng:-114.3718,ph:1},
+{s:'yellowknifecoop',r:'yk',zh:"黃刀合作社超市",en:"Yellowknife Co-op",cat:'超市',note:"在地合作社超市，生鮮、日用品齊全，同址設 Co-op 加油站與便利店（每日 6:00–23:00），採買最方便的據點之一。電話 (867) 873-5770。",lat:62.45166,lng:-114.40502,ph:1},
+{s:'yourindependentgroce',r:'yk',zh:"Your Independent Grocer（前 Extra Foods）",en:"Your Independent Grocer",cat:'超市',note:"全國連鎖 Loblaw 系統大型超市，2024 年由 Extra Foods 改名而來，品項與價格穩定；市區另有 50 街（Franklin Ave）分點。建議以此為主力採買點。",lat:62.44589,lng:-114.40528,ph:1},
+{s:'shoppersdrugmartyell',r:'yk',zh:"Shoppers Drug Mart 藥妝（黃刀中心店）",en:"Shoppers Drug Mart – Yellowknife Centre",cat:'購物',note:"市中心藥妝連鎖，附設藥局（處方、成藥、疫苗），也賣零食、日用品、伴手禮，位於 Yellowknife Centre 商場內。電話 (867) 873-4055。",lat:62.45537,lng:-114.37164,ph:1},
+{s:'bullocksbistrox',r:'yk',zh:"布拉克小館（Bullock's Bistro）",en:"Bullock's Bistro",cat:'餐廳',note:"黃刀最有名的餐廳，舊城區木屋，招牌是大湖現撈白魚/北極紅點鮭（可選煎、炸、燒烤）。氣氛隨性、牆上滿是塗鴉。人氣旺建議訂位。電話 (867) 873-3474。",lat:62.46475,lng:-114.3501,ph:0},
+{s:'thewildcatcafe',r:'yk',zh:"野貓咖啡館（Wildcat Cafe）",en:"The Wildcat Cafe",cat:'餐廳',note:"1937 年開業、黃刀最古老餐廳，歷史原木小屋是打卡地標。僅夏季營業，2026 時段約週三至週五 12:00–21:00、週六 10:00–21:00、週日 10:00–15:00。電話 (867) 873-4004。",lat:62.46722,lng:-114.34743,ph:0},
+{s:'thewoodyardbrewhouse',r:'yk',zh:"木料場釀酒吧餐館（The Woodyard Brewhouse & Eatery / NWT Brewing Co）",en:"The Woodyard Brewhouse & Eatery",cat:'餐廳',note:"NWT Brewing 自釀啤酒的 brewpub，舊城區、近大奴湖景觀露臺，供應手工披薩、漢堡等；氣氛輕鬆適合家庭與朋友聚餐。電話 (867) 873-2337。",lat:62.46164,lng:-114.35351,ph:1},
+{s:'copperhouseeaterylou',r:'yk',zh:"銅屋餐酒館（Copperhouse Eatery + Lounge）",en:"Copperhouse Eatery + Lounge",cat:'餐廳',note:"現代北方風味餐酒館，環境舒適、菜色精緻，適合較正式的家庭晚餐；官網 copperhouse.ca 可查菜單。",lat:62.4455,lng:-114.41198,ph:1},
+{s:'theblackknightpub',r:'yk',zh:"黑騎士酒吧（The Black Knight Pub）",en:"The Black Knight Pub",cat:'餐廳',note:"市中心蘇格蘭主題老字號酒吧（1997 年營業），供 pub 餐點、有素食選項，TripAdvisor 高排名。適合輕鬆用餐，晚間較熱鬧。電話 (867) 920-4041。",lat:62.45526,lng:-114.37269,ph:1},
+{s:'sushinorth',r:'yk',zh:"北方壽司（Sushi North）",en:"Sushi North",cat:'餐廳',note:"市中心日式壽司，是黃刀少見的亞洲料理選擇，捲物與生魚評價佳，可外帶/外送。電話 (867) 669-0001。",lat:62.45434,lng:-114.37162,ph:1},
+{s:'birchwoodcoffeek',r:'yk',zh:"樺木咖啡（Birchwood Coffee Kǫ̀）",en:"Birchwood Coffee Kǫ̀",cat:'餐廳',note:"市中心人氣咖啡館，早午餐、烘焙、輕食，有無麩質選項，適合白天休息補給。舊城區另有分點。",lat:62.45364,lng:-114.36802,ph:1},
+{s:'circlek',r:'yk',zh:"Circle K 加油站便利店",en:"Circle K",cat:'購物',note:"連鎖加油站兼便利商店，租車自駕加油、買飲料零食方便。",lat:62.44595,lng:-114.38991,ph:1},
+{s:'pikeplacemarket',r:'sea',zh:"派克市場",en:"Pike Place Market",cat:'景點',note:"百年公共市場，飛魚拋魚秀、花攤、小農與小吃聚集，市區必訪核心。約 8:00–18:00（週日至 17:00）",lat:47.6085,lng:-122.34068,ph:1},
+{s:'spaceneedle',r:'sea',zh:"太空針塔",en:"Space Needle",cat:'景點',note:"城市地標觀景塔，有玻璃地板旋轉層 The Loupe；建議先網路買時段票，可搭 CityPASS",lat:47.62051,lng:-122.3493,ph:1},
+{s:'chihulygardenandglas',r:'sea',zh:"奇胡利玻璃藝術園",en:"Chihuly Garden and Glass",cat:'景點',note:"玻璃大師 Dale Chihuly 的花園＋溫室展，緊鄰太空針，色彩繽紛超好拍，親子友善",lat:47.62146,lng:-122.35099,ph:1},
+{s:'seattlegreatwheel',r:'sea',zh:"西雅圖大摩天輪",en:"Seattle Great Wheel",cat:'景點',note:"海濱 57 號碼頭摩天輪，封閉車廂可俯瞰艾略特灣與市區天際線；約 11:00–21:00",lat:47.60604,lng:-122.34217,ph:1},
+{s:'waterfrontpier57',r:'sea',zh:"57 號碼頭／海濱區",en:"Waterfront / Pier 57",cat:'景點',note:"重整後的海濱步道，含摩天輪、旋轉木馬、餐廳與紀念品，適合傍晚散步",lat:47.6062,lng:-122.3321,ph:1},
+{s:'overlookwalk',r:'sea',zh:"眺望步道",en:"Overlook Walk",cat:'景點',note:"2024–2025 新開放的行人天橋公園，把派克市場無縫接到海濱，含 25 呎水母塔遊具與觀景平台，免費",lat:47.6089,lng:-122.34278,ph:1},
+{s:'mopopmuseumofpopcult',r:'sea',zh:"流行文化博物館",en:"MoPOP (Museum of Pop Culture)",cat:'景點',note:"音樂／科幻／電玩流行文化博物館，Frank Gehry 波浪金屬建築，青少年最愛",lat:47.62125,lng:-122.34772,ph:1},
+{s:'themuseumofflight',r:'sea',zh:"波音飛行博物館",en:"The Museum of Flight",cat:'景點',note:"全球最大民營航空博物館，可登空軍一號、協和號、747；航空迷必去。離市區約 20 分車程，需開車",lat:47.51821,lng:-122.29644,ph:1},
+{s:'gumwall',r:'sea',zh:"口香糖牆",en:"Gum Wall",cat:'景點',note:"派克市場下方磚牆貼滿口香糖，獵奇打卡點，免費，就在市場旁順遊",lat:47.60797,lng:-122.33986,ph:1},
+{s:'kerrypark',r:'sea',zh:"凱瑞公園",en:"Kerry Park",cat:'景點',note:"皇后安妮山最經典天際線觀景點，太空針＋雷尼爾山同框，黃昏／夜景最美，免費",lat:47.62948,lng:-122.35993,ph:1},
+{s:'ballardlockshirammch',r:'sea',zh:"巴拉德船閘",en:"Ballard Locks (Hiram M. Chittenden Locks)",cat:'景點',note:"船閘＋魚梯看鮭魚洄游（夏末正是季節）＋植物園，免費；約 7:00–21:00",lat:47.66466,lng:-122.39746,ph:1},
+{s:'fremonttroll',r:'sea',zh:"費利蒙巨魔",en:"Fremont Troll",cat:'景點',note:"橋下水泥巨魔雕塑抓著一台真車，免費打卡，Fremont 文青區順遊",lat:47.65105,lng:-122.34723,ph:1},
+{s:'olympicsculpturepark',r:'sea',zh:"奧林匹克雕塑公園",en:"Olympic Sculpture Park",cat:'景點',note:"西雅圖藝術博物館（SAM）經營的免費戶外雕塑公園，沿海濱散步看大型裝置藝術",lat:47.61627,lng:-122.35358,ph:1},
+{s:'seattlecenter',r:'sea',zh:"西雅圖中心",en:"Seattle Center",cat:'景點',note:"74 英畝文化園區，太空針、Chihuly、MoPOP、科學中心、國際噴泉都在此，家庭可安排半天",lat:47.62146,lng:-122.35099,ph:1},
+{s:'amazonspheres',r:'sea',zh:"亞馬遜球體溫室",en:"Amazon Spheres",cat:'景點',note:"⚠️ 亞馬遜總部玻璃球溫室，公眾僅每月第一、三個週六開放且需線上預約——8/24–28 為平日無法入內，只能外觀拍照",lat:47.61586,lng:-122.339,ph:1},
+{s:'discoverypark',r:'sea',zh:"探索公園",en:"Discovery Park",cat:'景點',note:"西雅圖最大自然公園，海崖燈塔步道看普吉灣，適合健行放風；需開車",lat:47.65764,lng:-122.40635,ph:1},
+{s:'alkibeach',r:'sea',zh:"阿爾凱海灘",en:"Alki Beach",cat:'景點',note:"西西雅圖沙灘，迷你自由女神像，隔灣看市區天際線，夏末傍晚很舒服；需開車或搭水上巴士",lat:47.57994,lng:-122.40852,ph:1},
+{s:'bainbridgeislandferr',r:'sea',zh:"班橋島渡輪（柯爾曼碼頭 52 號）",en:"Bainbridge Island Ferry (Colman Dock, Pier 52)",cat:'景點',note:"搭華州渡輪去 Bainbridge 島，單程約 35 分，甲板看天際線與海景，CP 值極高的家庭行程",lat:47.6062,lng:-122.3321,ph:1},
+{s:'starbucksreserveroas',r:'sea',zh:"星巴克臻選烘焙工坊",en:"Starbucks Reserve Roastery",cat:'景點',note:"⚠️ 已於 2025/9/25 永久歇業，不用排入行程；想朝聖星巴克改去派克市場一號店",lat:47.61368,lng:-122.32863,ph:1},
+{s:'originalstarbuckspik',r:'sea',zh:"星巴克派克市場一號店",en:"Original Starbucks (Pike Place)",cat:'購物',note:"最出名的星巴克創始店（1971 起，1976 遷此址），舊版棕色人魚商標，常大排長龍",lat:47.61001,lng:-122.34258,ph:1},
+{s:'tmobilepark',r:'sea',zh:"T-Mobile 球場（水手隊主場）",en:"T-Mobile Park",cat:'球場',note:"MLB 西雅圖水手隊主場；8/24(一)、8/25(二)、8/26(三) 主場對費城人隊，可安排看球，開賽時間與票請上 mlb.com 查",lat:47.5914,lng:-122.33251,ph:1},
+{s:'pacificsciencecenter',r:'sea',zh:"太平洋科學中心",en:"Pacific Science Center",cat:'景點',note:"親子科學中心，IMAX、蝴蝶館、天文館、動手實驗，就在太空針旁，雨天備案",lat:47.61941,lng:-122.35078,ph:1},
+{s:'woodlandparkzoo',r:'sea',zh:"伍德蘭公園動物園",en:"Woodland Park Zoo",cat:'景點',note:"評價高的動物園，半天親子行程；南門另址 750 N 50th St",lat:47.66852,lng:-122.35287,ph:1},
+{s:'seattleaquariumocean',r:'sea',zh:"西雅圖水族館（海洋館）",en:"Seattle Aquarium (Ocean Pavilion)",cat:'景點',note:"海濱水族館，2024 新增 Ocean Pavilion 珊瑚三角館，經 Overlook Walk 可從派克市場直接走過來，親子推薦",lat:47.6062,lng:-122.3321,ph:1},
+{s:'tmobileparkseattlema',r:'sea',zh:"T-Mobile Park（西雅圖水手主場）",en:"T-Mobile Park (Seattle Mariners)",cat:'球場',note:"水手隊主場。8/24(一)、8/25(二)、8/26(三) 三連戰對費城費城人；8/25 晚間 6:40 開打、8/26 白天 1:10 開打(日場)。8/27(四) 無主場賽事(移動日)。開賽前 90 分鐘開放各入口(T-Mobile Pen 提前 2 小時)。",lat:47.6062,lng:-122.3321,ph:0},
+{s:'seattlepremiumoutlet',r:'sea',zh:"Seattle Premium Outlets（圖拉利普 Premium Outlet）",en:"Seattle Premium Outlets (Tulalip)",cat:'購物',note:"Simon 集團大型名牌 Outlet，Nike、Coach、Kate Spade、Polo、Michael Kors 等百家。營業約 10:00–20:00。距市區有點遠，建議租車或參加一日購物團，可比市區省不少。",lat:48.09296,lng:-122.18809,ph:1},
+{s:'nordstromdowntownsea',r:'sea',zh:"Nordstrom 西雅圖旗艦店（總店）",en:"Nordstrom Downtown Seattle (Flagship)",cat:'購物',note:"Nordstrom 發跡地旗艦店，鞋類、服飾、包款齊全，服務與退換貨制度是招牌。就在市中心精華區，逛街購物一次搞定。營業約週一至週六 10:00–20:00、週日 11:00–19:00。",lat:47.61192,lng:-122.33654,ph:1},
+{s:'nordstromrackdowntow',r:'sea',zh:"Nordstrom Rack（市中心折扣店）",en:"Nordstrom Rack Downtown Seattle",cat:'購物',note:"Nordstrom 的過季折扣店，同集團商品下殺，撿便宜首選(鞋、包、外套)。⚠️ 官方公布將於 2027 春搬到 601 Pine St(六街/Pine 街口)，2026 年 8 月你去時尚未搬遷，實際地址請即時查證。",lat:47.6062,lng:-122.3321,ph:1},
+{s:'reiseattleflagshipst',r:'sea',zh:"REI 西雅圖旗艦店",en:"REI Seattle Flagship Store",cat:'購物',note:"全美最大戶外用品店旗艦，店內有攀岩塔、登山露營/三鐵/跑步裝備超齊全。以你(三鐵/馬拉松/HYROX)是必逛點，Gore-Tex 外套、跑鞋、機能衣、水壺都值得下手。",lat:47.6203,lng:-122.3296,ph:1},
+{s:'amazongo',r:'sea',zh:"Amazon Go 無人商店",en:"Amazon Go",cat:'購物',note:"拿了就走(Just Walk Out)無人結帳體驗店，感應 App 進場、拿了直接走、自動扣款。當作科技體驗打卡點。⚠️ Amazon 近年陸續收掉部分 Go 門市，出發前建議用 Amazon App 確認此址仍營業。",lat:47.61626,lng:-122.33987,ph:1},
+{s:'universityvillage',r:'sea',zh:"University Village 露天購物中心",en:"University Village",cat:'購物',note:"高質感露天商場，Apple、Room & Board、lululemon、Fran's Chocolates 分店、餐廳咖啡都有，環境舒服好逛。(註：原本的 Amazon Books 實體書店已於 2026/1 收店。)",lat:47.66267,lng:-122.29911,ph:1},
+{s:'chateaustemichellewi',r:'sea',zh:"Chateau Ste. Michelle 酒莊（Woodinville 酒鄉）",en:"Chateau Ste. Michelle Winery (Woodinville)",cat:'購物',note:"Woodinville 酒鄉地標酒莊，華州最知名品牌之一，可品酒、買酒、逛莊園。整個 Woodinville 有 130+ 家酒莊/品酒室聚集，適合安排半天小旅行(要開車，品酒記得找代駕)。",lat:47.72929,lng:-122.14937,ph:1},
+{s:'costcowholesaleseatt',r:'sea',zh:"Costco 西雅圖 SoDo 倉儲店",en:"Costco Wholesale (Seattle SoDo)",cat:'購物',note:"離水手球場最近的 Costco。Kirkland Signature 保健品(魚油、綜合維他命、CoQ10、維他命D)是台灣客最愛掃貨標的，性價比最高。⚠️ 需 Costco 會員卡才能進場結帳。看球順路可安排。",lat:47.56546,lng:-122.33031,ph:1},
+{s:'pikeplacemarketx',r:'sea',zh:"派克市場（Pike Place Market）",en:"Pike Place Market",cat:'購物',note:"西雅圖百年地標市集：飛魚攤、鮮花、農產、手工藝、口香糖牆。買伴手禮、吃海鮮、逛小店一次滿足，也是採買本地咖啡/巧克力/蜂蜜的好地方。",lat:47.6094,lng:-122.34141,ph:0},
+{s:'originalstarbuckspikx',r:'sea',zh:"第一家星巴克（派克市場創始店）",en:"Original Starbucks (Pike Place)",cat:'購物',note:"1971 年創始店(舊美人魚 Logo)，咖啡豆、限定城市杯/馬克杯是熱門伴手禮。常大排長龍，早上去人少。☕ 咖啡控必打卡。",lat:47.61001,lng:-122.34258,ph:0},
+{s:'theochocolate',r:'sea',zh:"Theo Chocolate 巧克力工廠",en:"Theo Chocolate",cat:'購物',note:"全美第一家有機+公平貿易巧克力工廠。海鹽焦糖、黑巧克力片、咖啡口味巧克力是招牌伴手禮，現場可買可預約工廠導覽。",lat:47.651,lng:-122.35407,ph:1},
+{s:'franschocolatesdownt',r:'sea',zh:"Fran's Chocolates 精品巧克力（市中心店）",en:"Fran's Chocolates (Downtown)",cat:'購物',note:"西雅圖家族經營 40+ 年精品巧克力，鹽味焦糖(Smoked/Grey Salt Caramels)最出名(據傳歐巴馬愛牌)。送禮體面，就在派克市場走路可到。",lat:47.60764,lng:-122.3392,ph:1},
+{s:'uwajimayaseattle',r:'sea',zh:"宇和島屋 Uwajimaya（西雅圖旗艦店）",en:"Uwajimaya Seattle",cat:'超市',note:"西雅圖最大亞洲超市旗艦店，位在中國城/國際區；生鮮、日韓食材、便當熟食、二樓紀伊國屋書店都在這，消費滿額有停車折抵。每日 8:00–21:00",lat:47.5973,lng:-122.32704,ph:1},
+{s:'uwajimayarenton',r:'sea',zh:"宇和島屋 Uwajimaya（Renton 店）",en:"Uwajimaya Renton",cat:'超市',note:"亞洲超市，離 SeaTac 機場車程約 15 分鐘，回程或住機場周邊要補亞洲食材可來這間",lat:47.46991,lng:-122.21228,ph:1},
+{s:'uwajimayabellevue',r:'sea',zh:"宇和島屋 Uwajimaya（Bellevue 店）",en:"Uwajimaya Bellevue",cat:'超市',note:"東湖區 Bellevue 的亞洲超市分店，若行程有到 Bellevue 可順路",lat:47.61575,lng:-122.18225,ph:1},
+{s:'hmartseattleballard',r:'sea',zh:"H Mart（西雅圖 Ballard 店）",en:"H Mart Seattle (Ballard)",cat:'超市',note:"韓系大型超市，市區內最近的一間；泡菜、韓式小菜、海鮮、韓式熟食街都齊。每日 8:00–21:30",lat:47.6626,lng:-122.37038,ph:1},
+{s:'hmartfederalway',r:'sea',zh:"H Mart（Federal Way 店）",en:"H Mart Federal Way",cat:'超市',note:"離 SeaTac 機場最近的大型韓系超市之一，車程約 15 分鐘；附設美食街。每日 8:00–21:30",lat:47.32185,lng:-122.31533,ph:1},
+{s:'hmartbellevue',r:'sea',zh:"H Mart（Bellevue 店）",en:"H Mart Bellevue",cat:'超市',note:"Bellevue 市中心的韓系超市，樓上有韓式餐廳與美食街",lat:47.6113,lng:-122.19537,ph:1},
+{s:'wholefoodsmarketsout',r:'sea',zh:"Whole Foods Market（South Lake Union 店）",en:"Whole Foods Market - South Lake Union",cat:'超市',note:"離市區與 Pike Place 步行約 10 分鐘最方便的 Whole Foods；有機生鮮、熟食沙拉吧、伴手禮零食都好逛",lat:47.61812,lng:-122.33829,ph:1},
+{s:'traderjoescapitolhil',r:'sea',zh:"Trader Joe's（Capitol Hill 店）",en:"Trader Joe's - Capitol Hill",cat:'超市',note:"離市區最近的 Trader Joe's；自有品牌零食、冷凍食品、堅果乾貨最好買，是帶回台灣伴手禮的口袋名單",lat:47.6158,lng:-122.31004,ph:1},
+{s:'traderjoesqueenanne',r:'sea',zh:"Trader Joe's（Queen Anne 店）",en:"Trader Joe's - Queen Anne",cat:'超市',note:"太空針塔 Queen Anne 一帶的分店，逛完太空針/流行文化博物館可順路補貨",lat:47.6365,lng:-122.35667,ph:1},
+{s:'qfcbroadwaycapitolhi',r:'sea',zh:"QFC（Capitol Hill Broadway 店）",en:"QFC - Broadway Capitol Hill",cat:'超市',note:"在地 Kroger 系連鎖超市，Capitol Hill 的 Harvard Market 商場內，位置好、開得晚，補日用品方便",lat:47.62243,lng:-122.32147,ph:1},
+{s:'safewayburien',r:'sea',zh:"Safeway（Burien 店，近 SeaTac）",en:"Safeway - Burien",cat:'超市',note:"美式主流連鎖超市，離 SeaTac 機場很近，出關/搭機前補水、零食、日用品都方便",lat:47.47143,lng:-122.33667,ph:1},
+{s:'safeways164thnearsea',r:'sea',zh:"Safeway（S 164th 店，SeaTac 機場旁）",en:"Safeway - S 164th (near SeaTac)",cat:'超市',note:"SeaTac 機場正旁邊的 Safeway，S 164th 街與 42nd Ave S 交口；郵遞區號請上官網再確認一次",lat:47.45569,lng:-122.28244,ph:1},
+{s:'ivarsacresofclams',r:'sea',zh:"Ivar's Acres of Clams（海邊蛤蜊之家）",en:"Ivar's Acres of Clams",cat:'餐廳',note:"西雅圖海濱地標老店，坐落 54 號碼頭看艾略特灣；招牌蛤蜊巧達濃湯、炸魚薯條；旁邊 Fish Bar 外帶窗口更快",lat:47.604,lng:-122.33906,ph:1},
+{s:'pikeplacechowder',r:'sea',zh:"Pike Place Chowder（派克市場巧達濃湯）",en:"Pike Place Chowder",cat:'餐廳',note:"拿過 17 座巧達濃湯冠軍、被 Yelp 選為全美最受歡迎菜色；招牌 New England 蛤蜊巧達＋螃蟹濃湯，常排隊，早點去",lat:47.61265,lng:-122.33533,ph:1},
+{s:'metropolitangrill',r:'sea',zh:"Metropolitan Grill（大都會牛排館）",en:"Metropolitan Grill",cat:'餐廳',note:"西雅圖 1983 年至今的頂級牛排館地標，USDA Prime 到日本 A5 和牛都有；酒單強、氣氛經典，慶祝/宴客首選",lat:47.60443,lng:-122.33419,ph:1},
+{s:'elgaucho',r:'sea',zh:"El Gaucho（Belltown 牛排館）",en:"El Gaucho",cat:'餐廳',note:"西北岸老牌高級牛排＋海鮮，桌邊現做的氛圍感十足；跟 Met 齊名的兩大牛排選擇",lat:47.61231,lng:-122.34613,ph:1},
+{s:'portagebaycafesouthl',r:'sea',zh:"Portage Bay Cafe（South Lake Union 店）",en:"Portage Bay Cafe - South Lake Union",cat:'餐廳',note:"西雅圖有機早午餐名店（1997 至今）；招牌 Seattle Benedict 鋪滿丹金蟹肉，鬆餅/法式吐司可到 Breakfast Bar 自助加莓果奶油",lat:47.62182,lng:-122.33743,ph:1},
+{s:'toulousepetitkitchen',r:'sea',zh:"Toulouse Petit（紐奧良風早午餐）",en:"Toulouse Petit Kitchen & Lounge",cat:'餐廳',note:"紐奧良法式風味餐酒館，週末早午餐（六日 9:00–14:00）超人氣；靠近太空針塔，逛完可順路",lat:47.6247,lng:-122.35687,ph:1},
+{s:'thecrumpetshop',r:'sea',zh:"The Crumpet Shop（英式煎餅老店）",en:"The Crumpet Shop",cat:'餐廳',note:"1976 年開業的手工 crumpet（英式煎餅）小店，配茶超療癒；Pike Place 早餐輕食好選擇",lat:47.60897,lng:-122.34039,ph:1},
+{s:'biscuitbitchpikeplac',r:'sea',zh:"Biscuit Bitch（派克市場店）",en:"Biscuit Bitch - Pike Place",cat:'餐廳',note:"南方風味比司吉早餐名店，份量爆量、重口味；肉汁比司吉配香腸蛋，排隊人氣店（Belltown 另有 2303 3rd Ave 分店）",lat:47.6104,lng:-122.34179,ph:1},
+{s:'piroshkypiroshky',r:'sea',zh:"Piroshky Piroshky（俄式手做餡餅）",en:"Piroshky Piroshky",cat:'餐廳',note:"1992 年在派克市場開業的俄式烤餡餅名攤，鮭魚派、牛肉洋蔥、肉桂捲必買；邊走邊吃的市場經典",lat:47.60993,lng:-122.34246,ph:1},
+{s:'dicksdrivein',r:'sea',zh:"Dick's Drive-In（Capitol Hill 店）",en:"Dick's Drive-In",cat:'餐廳',note:"1954 年至今的西雅圖平價漢堡老字號，Deluxe 漢堡＋現切薯條＋奶昔銅板價；在地人的深夜靈魂食物",lat:47.61932,lng:-122.32119,ph:1},
+{s:'beechershandmadechee',r:'sea',zh:"Beecher's Handmade Cheese（手工起司）",en:"Beecher's Handmade Cheese",cat:'餐廳',note:"派克市場玻璃窗前現做起司，招牌『世界最好吃』的 Mac & Cheese 通心粉必點；也買塊 Flagship 起司回飯店",lat:47.60958,lng:-122.34182,ph:1},
+{s:'salumi',r:'sea',zh:"Salumi（義式手工醃肉三明治）",en:"Salumi",cat:'餐廳',note:"先鋒廣場名店，自製 salami 與醃肉三明治招牌（名廚 Batali 家族創立）；午餐時段排隊，趁早去",lat:47.59898,lng:-122.33267,ph:1},
+{s:'beechershandmadecheex',r:'sea',zh:"Beecher's（SEA 機場店）",en:"Beecher's Handmade Cheese - SEA Airport",cat:'餐廳',note:"機場內就能吃到 Beecher's 招牌通心粉與烤起司三明治，快又高品質，趕飛機前的在地美食；實際登機口位置以現場航廈指標為準",lat:47.6062,lng:-122.3321,ph:0},
+{s:'ballardbrewhallseaai',r:'sea',zh:"Ballard Brew Hall（SEA 機場店）",en:"Ballard Brew Hall - SEA Airport",cat:'餐廳',note:"機場內坐下來吃的選擇，西北岸精釀啤酒＋煙燻鮭魚抹醬、漢堡、炸魚薯條；位置在 D7 附近",lat:47.6062,lng:-122.3321,ph:1},
+{s:'poketothemaxseaairpo',r:'sea',zh:"Poke to the Max（SEA 機場店）",en:"Poke to the Max - SEA Airport",cat:'餐廳',note:"來自西雅圖 Hillman City 的夏威夷 poke 蓋飯，新鮮鮪魚＋夏威夷米沙拉，快速健康；位置在 D6 附近",lat:47.6062,lng:-122.3321,ph:1},
+{s:'residenceinnseatac',r:'sea',zh:"Residence Inn Sea-Tac（住宿）",en:"Residence Inn by Marriott Seattle Sea-Tac Airport",cat:'住宿',note:"你們西雅圖 8/24–8/28 的家（機場旁），Marriott 品牌、有廚房。",lat:47.4448,lng:-122.2996,ph:0}];
+const CATC={"景點":"#2b6cb0","博物館":"#2b6cb0","球場":"#c0392b","購物":"#8e44ad","餐廳":"#c56a1a","超市":"#3f7d4a","住宿":"#1a1206"};
+const _maps={};
+function initMap(region){
+  if(_maps[region])return; const el=document.getElementById("map-"+region); if(!el||typeof L==="undefined")return;
+  const pts=PLACES.filter(p=>p.r===region);
+  const map=L.map(el,{scrollWheelZoom:false}); _maps[region]=map;
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
+  const grp=[];
+  pts.forEach(p=>{
+    const c=CATC[p.cat]||"#2b6cb0";
+    const m=L.circleMarker([p.lat,p.lng],{radius:p.cat==="住宿"?9:7,color:"#fff",weight:2,fillColor:c,fillOpacity:.95});
+    m.bindPopup("<b>"+p.zh+"</b>"+(p.en?"<br><span style=\"color:#b8863b\">"+p.en+"</span>":"")+"<br>"+p.note);
+    m.on("click",()=>{}); m.addTo(map); grp.push([p.lat,p.lng]);
+  });
+  if(grp.length) map.fitBounds(grp,{padding:[30,30]});
+  setTimeout(()=>map.invalidateSize(),200);
+}
+// PLACES 供彈窗查名/介紹
+const PMAP={}; PLACES.forEach(p=>PMAP[p.s]=p);
 </script>
 </body>
 </html>
