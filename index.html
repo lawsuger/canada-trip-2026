@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1723">
+<title>2026 加西家庭旅遊</title>
+<style>
+:root{
+  --bg:#f4ead3; --card:#fffaf0; --gold:#b8863b; --gold-soft:rgba(184,134,59,.28);
+  --gold-tint:rgba(184,134,59,.12); --teal:#3f7d78; --teal-tint:rgba(63,125,120,.12);
+  --ink:#3a2f1f; --ink-2:#7a6a52; --red:#a33; --green:#3f7d4a;
+  --maxw:640px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.6;padding-bottom:40px}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 14px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(15,23,35,.97);backdrop-filter:blur(6px);
+  padding:calc(env(safe-area-inset-top) + 10px) 0 0}
+.top .wrap{padding:0 10px}
+.brand{color:#fffaf0;font-size:16px;font-weight:800;letter-spacing:.02em;padding:2px 4px 8px;display:flex;
+  align-items:center;gap:7px}
+.brand .em{font-size:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 4px 9px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:rgba(255,255,255,.10);color:#e8dcc0;border:none;font-size:13.5px;font-weight:700;
+  padding:8px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--gold);color:#1a1206}
+
+/* section */
+.sec{display:none}
+.sec.on{display:block}
+.hero{position:relative;height:210px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,35,.25),rgba(15,23,35,.82));
+  display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.hero h1{color:#fffaf0;font-size:26px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.hero .sub{color:#f0e6cf;font-size:13px;margin-top:4px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+.block{margin:18px 0}
+.h2{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;margin:22px 2px 10px}
+.h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.h2.t .dot{background:var(--teal)}
+.lead{font-size:13px;color:var(--ink-2);margin:-4px 2px 12px}
+
+/* info card (住宿/租車/機票) */
+.info{background:var(--card);border:1px solid var(--gold-soft);border-radius:16px;padding:14px 16px;margin:10px 0;
+  box-shadow:0 4px 14px rgba(58,47,31,.06)}
+.info h3{font-size:15px;font-weight:800;margin-bottom:8px;color:var(--gold);display:flex;align-items:center;gap:6px}
+.info .kv{display:flex;gap:9px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed var(--gold-soft)}
+.info .kv:last-child{border-bottom:none}
+.info .kv b{flex:0 0 62px;color:var(--ink-2);font-weight:700}
+.info .kv span{flex:1}
+.info .kv .hi{color:var(--red);font-weight:700}
+
+/* day card */
+.day{background:var(--card);border:1px solid var(--gold-soft);border-radius:16px;overflow:hidden;margin:14px 0;
+  box-shadow:0 4px 14px rgba(58,47,31,.07)}
+.day-h{background:linear-gradient(100deg,var(--gold),#a9762f);color:#fffaf0;padding:11px 15px}
+.day-h.teal{background:linear-gradient(100deg,var(--teal),#356a66)}
+.day-h .d{font-size:17px;font-weight:800}
+.day-h .t{font-size:12.5px;opacity:.92;margin-top:1px}
+.day-b{padding:6px 14px 14px}
+
+/* stop (行程點) */
+.stop{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--gold-soft)}
+.stop:last-child{border-bottom:none}
+.stop .tm{flex:0 0 46px;font-size:13px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;padding-top:2px}
+.stop .body{flex:1;min-width:0}
+.stop .nm{font-size:15.5px;font-weight:700;line-height:1.35}
+.stop .nm .en{color:var(--gold);font-weight:600;font-size:13px}
+.stop .de{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.stop .de b{color:var(--red)}
+.stop .pic{margin-top:8px;border-radius:11px;overflow:hidden;border:1px solid var(--gold-soft)}
+.stop .pic img{width:100%;height:180px;object-fit:cover}
+.stop .pics{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.stop .pics img{width:100%;height:110px;object-fit:cover;border-radius:9px;border:1px solid var(--gold-soft)}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:1px;margin-left:5px}
+.badge.g{background:var(--gold-tint);color:var(--gold)}
+.badge.t{background:var(--teal-tint);color:var(--teal)}
+.badge.r{background:rgba(170,51,51,.12);color:var(--red)}
+.badge.free{background:rgba(63,125,74,.14);color:var(--green)}
+
+/* poll */
+.poll{background:var(--card);border:2px solid var(--teal);border-radius:16px;padding:14px;margin:14px 0;
+  box-shadow:0 4px 16px rgba(63,125,120,.12)}
+.poll-h{font-size:16px;font-weight:800;color:var(--teal);display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.poll-h .em{font-size:19px}
+.poll-note{font-size:12px;color:var(--ink-2);margin-bottom:11px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;border:1.5px solid var(--gold-soft);border-radius:13px;overflow:hidden;background:#fff;
+  cursor:pointer;transition:border-color .15s, transform .08s;-webkit-tap-highlight-color:transparent}
+.opt:active{transform:scale(.99)}
+.opt.picked{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-tint) inset}
+.opt .oimg{width:100%;height:128px;object-fit:cover}
+.opt .obody{padding:9px 12px 11px}
+.opt .onm{font-size:15px;font-weight:800;line-height:1.3}
+.opt .onm .en{font-size:12px;color:var(--gold);font-weight:600;display:block;margin-top:1px}
+.opt .ode{font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.opt .bar{margin-top:9px;height:22px;border-radius:7px;background:var(--gold-tint);position:relative;overflow:hidden}
+.opt .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--teal),#5aa39d);
+  border-radius:7px;transition:width .5s ease}
+.opt .tally{position:absolute;right:9px;top:0;bottom:0;display:flex;align-items:center;font-size:12px;
+  font-weight:800;color:var(--ink)}
+.opt .vt{position:absolute;left:9px;top:0;bottom:0;display:flex;align-items:center;font-size:11.5px;
+  font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.opt .check{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--teal);
+  color:#fff;display:none;align-items:center;justify-content:center;font-size:15px;font-weight:800;
+  box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.opt.picked .check{display:flex}
+.poll-foot{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:11.5px;color:var(--ink-2)}
+.poll-foot button{background:var(--gold-tint);color:var(--gold);border:none;font-weight:700;font-size:12px;
+  padding:6px 12px;border-radius:999px;font-family:inherit;cursor:pointer}
+
+/* versions (方案差異) */
+.vgrid{display:grid;gap:11px}
+
+/* gallery (備用景點) */
+.gal-intro{font-size:12.5px;color:var(--ink-2);margin:4px 2px 10px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g{background:var(--card);border:1px solid var(--gold-soft);border-radius:12px;overflow:hidden}
+.g img{width:100%;height:104px;object-fit:cover}
+.g .gn{padding:6px 8px 8px}
+.g .gn b{display:block;font-size:12.5px;font-weight:800;line-height:1.25}
+.g .gn i{font-style:normal;display:block;font-size:9.5px;color:var(--gold);font-weight:600;margin-top:1px}
+.g .gn span{display:block;font-size:10px;color:var(--ink-2);margin-top:2px;line-height:1.4}
+.gtag{display:inline-block;font-size:8.5px;font-weight:700;background:rgba(63,125,74,.14);color:var(--green);
+  border-radius:4px;padding:0 5px;margin-top:3px}
+
+/* note box */
+.note{border:1.5px solid var(--gold);border-radius:14px;background:var(--gold-tint);padding:12px 14px;margin:14px 0}
+.note.red{border-color:var(--red);background:rgba(170,51,51,.06)}
+.note h4{font-size:14px;font-weight:800;color:var(--gold);margin-bottom:6px}
+.note.red h4{color:var(--red)}
+.note ul{list-style:none}
+.note li{font-size:12.5px;line-height:1.55;padding-left:16px;position:relative;margin-bottom:3px}
+.note li::before{content:"•";position:absolute;left:3px;color:var(--gold);font-weight:800}
+.note.red li::before{color:var(--red)}
+.note li b{color:var(--red)}
+
+.soon{text-align:center;padding:40px 20px;color:var(--ink-2)}
+.soon .em{font-size:40px;display:block;margin-bottom:12px}
+.soon h3{font-size:18px;color:var(--ink);margin-bottom:6px}
+.soon p{font-size:13px}
+.soon a{color:var(--teal);font-weight:700}
+
+.foot{text-align:center;font-size:11px;color:var(--ink-2);padding:24px 16px 8px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand"><span class="em">🍁</span>2026 加西家庭旅遊 · 竹孟</div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-s="van">🌊 溫哥華</button>
+      <button class="tab" data-s="ab">🏔️ 亞伯達</button>
+      <button class="tab" data-s="yk">🌌 黃刀</button>
+      <button class="tab" data-s="sea">🌲 西雅圖</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 溫哥華 ═══════════ -->
+<section class="sec on" id="sec-van">
+  <div class="hero">
+    <img src="images/van/spanishbanks-1.jpg" alt="Vancouver">
+    <div class="ov"><h1>溫哥華 Vancouver</h1><div class="sub">8/15–8/17 · 市區三天</div></div>
+  </div>
+  <div class="wrap">
+
+    <div class="info">
+      <h3>🏠 住宿 · 交通</h3>
+      <div class="kv"><b>住宿</b><span>溫哥華民宿 3 晚（8/15–8/17）</span></div>
+      <div class="kv"><b>租車</b><span>8/16 中午租 <b class="hi">兩台車</b>，8/17 中午還車</span></div>
+      <div class="kv"><b>市區</b><span>捷運 Canada Line / SkyTrain 進出市中心很方便</span></div>
+    </div>
+
+    <div class="day">
+      <div class="day-h"><div class="d">8/15（五）· 抵達日</div><div class="t">機場 → 飯店</div></div>
+      <div class="day-b">
+        <div class="stop"><div class="tm">深夜</div><div class="body">
+          <div class="nm">機場 → 民宿 <span class="en">YVR → Airbnb</span></div>
+          <div class="de">深夜抵達，直接入住休息，不排行程</div></div></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-h"><div class="d">8/16（六）· 市區集合</div><div class="t">兩隊會合 → 逛兩個點 → 全聚德烤鴨</div></div>
+      <div class="day-b">
+        <div class="stop"><div class="tm">中午</div><div class="body">
+          <div class="nm">會合 ＋ 租兩台車 <span class="en">Meet &amp; rent 2 cars</span></div>
+          <div class="de">竹君＋孟修中午到<b>巴士站</b>會合；其他人從民宿<b>搭捷運</b>到市中心，兩隊碰頭後取兩台車</div></div></div>
+        <div class="stop"><div class="tm">下午</div><div class="body">
+          <div class="nm">逛兩個點 <span class="badge t">大家投票 ↓</span></div>
+          <div class="de">從下面選項投票，<b>票數最高的兩個</b>就是今天下午的行程</div></div></div>
+      </div>
+    </div>
+
+    <!-- POLL: 8/16 兩個點 -->
+    <div class="poll" data-poll="van816" data-max="2">
+      <div class="poll-h"><span class="em">🗳️</span>8/16 下午逛哪兩個點？</div>
+      <div class="poll-note">每人可投 <b>2 個</b>，票數最高的兩個入選 · 點卡片投票，再點一次取消</div>
+      <div class="opts">
+        <div class="opt" data-key="stanley"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/van/seawall-1.jpg" alt="Stanley Park">
+          <div class="obody"><div class="onm">史丹利公園海堤<span class="en">Stanley Park Seawall</span></div>
+          <div class="ode">海邊騎車散步，圖騰柱、獅門橋景，溫哥華最經典</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="grouse"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/van/grouse-1.jpg" alt="Grouse Mountain">
+          <div class="obody"><div class="onm">松雞山纜車<span class="en">Grouse Mountain</span></div>
+          <div class="ode">纜車上山俯瞰全市，山上有灰熊、伐木秀</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="capilano"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/van/capilano-1.jpg" alt="Capilano">
+          <div class="obody"><div class="onm">卡皮蘭諾吊橋<span class="en">Capilano Suspension Bridge</span></div>
+          <div class="ode">高空吊橋＋懸崖步道＋樹頂步道（要門票約 $70）</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="granville"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/van/granville-1.jpg" alt="Granville Island">
+          <div class="obody"><div class="onm">格蘭湖島市場<span class="en">Granville Island</span></div>
+          <div class="ode">公共市場美食＋手作市集，可搭彩色小渡輪</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="gastown"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/van/gastown-1.jpg" alt="Gastown">
+          <div class="obody"><div class="onm">煤氣鎮蒸汽鐘<span class="en">Gastown</span></div>
+          <div class="ode">紅磚老街，蒸汽鐘每 15 分噴汽，餐廳咖啡多</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="science"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/van/scienceworld-1.jpg" alt="Science World">
+          <div class="obody"><div class="onm">科學世界<span class="en">Science World</span></div>
+          <div class="ode">銀色球體地標，互動科學展，帶小孩最推</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+      </div>
+      <div class="poll-foot"><span id="van816-status">載入票數中…</span><button data-refresh="van816">🔄 更新票數</button></div>
+    </div>
+
+    <div class="day">
+      <div class="day-h"><div class="d"></div><div class="t"></div></div>
+      <div class="day-b" style="padding-top:12px">
+        <div class="stop"><div class="tm">晚上</div><div class="body">
+          <div class="nm">全聚德烤鴨 <span class="badge free">朋友請客</span></div>
+          <div class="de">逛完兩個點 → 全聚德吃北京烤鴨（朋友作東）→ 吃完回民宿休息</div>
+          <div class="pic"><img loading="lazy" src="images/van/robson-1.jpg" alt="Vancouver dinner"></div></div></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-h"><div class="d">8/17（日）· 玩遍市區</div><div class="t">開車進城 → 中午還車 → 市區景點 → 捷運回民宿</div></div>
+      <div class="day-b">
+        <div class="stop"><div class="tm">上午</div><div class="body">
+          <div class="nm">開車進市區 <span class="en">Drive downtown</span></div>
+          <div class="de">兩台車開進市中心，<b>中午前還車</b>（之後全程捷運＋走路）</div></div></div>
+        <div class="stop"><div class="tm">全天</div><div class="body">
+          <div class="nm">市區經典一次玩遍</div>
+          <div class="de">史丹利公園 → 格蘭湖島 → 加拿大廣場 → 蒸汽鐘 → 公共市場</div>
+          <div class="pics">
+            <img loading="lazy" src="images/van/totem-1.jpg" alt="Stanley Park">
+            <img loading="lazy" src="images/van/granville-2.jpg" alt="Granville market">
+            <img loading="lazy" src="images/van/canadaplace-1.jpg" alt="Canada Place">
+            <img loading="lazy" src="images/van/gastown-1.jpg" alt="Steam clock">
+          </div></div></div>
+        <div class="stop"><div class="tm">傍晚</div><div class="body">
+          <div class="nm">搭捷運回民宿 <span class="en">SkyTrain back</span></div>
+          <div class="de">回程搭捷運回民宿，晚餐二選一 → 投票 ↓</div></div></div>
+      </div>
+    </div>
+
+    <!-- POLL: 8/17 晚餐 -->
+    <div class="poll" data-poll="van817" data-max="1">
+      <div class="poll-h"><span class="em">🍜</span>8/17 晚餐去哪？</div>
+      <div class="poll-note">每人投 <b>1 個</b> · 點卡片投票，再點一次取消</div>
+      <div class="opts">
+        <div class="opt" data-key="richmond"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/van/koreanbrunch-1.jpg" alt="Richmond dinner">
+          <div class="obody"><div class="onm">列治文吃晚餐<span class="en">Richmond dining</span></div>
+          <div class="ode">列治文亞洲美食超多，坐下來好好吃一頓</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="nightmarket"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/van/nightmarket-1.jpg" alt="Night Market">
+          <div class="obody"><div class="onm">逛列治文夜市<span class="en">Richmond Night Market</span></div>
+          <div class="ode">龍捲風薯塔、章魚燒、小吃攤，邊逛邊吃熱鬧</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+      </div>
+      <div class="poll-foot"><span id="van817-status">載入票數中…</span><button data-refresh="van817">🔄 更新票數</button></div>
+    </div>
+
+    <div class="h2"><span class="dot"></span>備用景點 · 溫哥華全都在這</div>
+    <div class="gal-intro">行程有空檔、或投票沒選上的，都可以從這裡挑。全部有照片，點名字就知道長怎樣。</div>
+    <div class="gal" id="gal-van"></div>
+
+  </div>
+</section>
+
+<!-- ═══════════ 亞伯達 ═══════════ -->
+<section class="sec" id="sec-ab">
+  <div class="hero">
+    <img src="images/ab/moraine-1.jpg" alt="Alberta">
+    <div class="ov"><h1>亞伯達自駕 Alberta</h1><div class="sub">8/18–8/22 · Calgary → 班夫 → Canmore</div></div>
+  </div>
+  <div class="wrap">
+
+    <div class="info">
+      <h3>✈️ 機票 · 住宿 · 租車</h3>
+      <div class="kv"><b>去程機</b><span><b class="hi">WS102</b> 溫哥華 YVR 早上約 06:00 起飛 → 卡加利 YYC 08:30 落地（早班機，早點出門！）</span></div>
+      <div class="kv"><b>回程機</b><span>WS685 · 8/22 YYC 11:10 → 黃刀 YZF 13:25</span></div>
+      <div class="kv"><b>住宿</b><span>Calgary 1 晚（DoubleTree North）＋ Canmore 3 晚（101 Montane Rd）</span></div>
+      <div class="kv"><b>租車</b><span><b class="hi">12 座以上廂型車</b>（YYC 取還），買全險、先下載離線地圖</span></div>
+    </div>
+
+    <div class="note red">
+      <h4>🎉 幫大家省錢 ＆ 提醒</h4>
+      <ul>
+        <li><b>入園免費</b>：你們全程在 Canada Strong Pass 免費期（6/19–9/7），Discovery Pass 不用買，10 人省約 $750</li>
+        <li><b>摩蘭湖接駁要搶票</b>：8/21 的票 <b>8/19 台灣 22:00</b> 釋出（見 8/21）</li>
+        <li>纜車、冰原雪車先網購（8/19、8/20 場）；溫泉整修可能沒開</li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="day-h"><div class="d">8/18（二）· 飛抵 Calgary</div><div class="t">早班機 → 取車 → Outlet → Calgary 過夜</div></div>
+      <div class="day-b">
+        <div class="stop"><div class="tm">08:30</div><div class="body">
+          <div class="nm">飛抵 YYC <span class="en">WS102</span></div>
+          <div class="de">溫哥華早上 6 點的飛機，<b>要一大早到機場</b>；落地取 12 座廂型車</div>
+          <div class="pic"><img loading="lazy" src="images/ab/yyc-1.jpg" alt="YYC"></div></div></div>
+        <div class="stop"><div class="tm">13:00</div><div class="body">
+          <div class="nm">CrossIron Mills 暢貨中心 <span class="badge g">買 lululemon</span></div>
+          <div class="de">機場北邊 10 分，200+ 品牌室內好逛；<b>Guest Services（Entry 2）出示外地證件領折扣券</b></div>
+          <div class="pic"><img loading="lazy" src="images/ab/crossiron-1.jpg" alt="CrossIron"></div></div></div>
+        <div class="stop"><div class="tm">傍晚</div><div class="body">
+          <div class="nm">Calgary 市區（傍晚順路點）</div>
+          <div class="de">下面幾個都在市中心步行圈，傍晚挑著玩，晚餐後住 DoubleTree North</div>
+          <div class="pics">
+            <img loading="lazy" src="images/ab/calgarytower-1.jpg" alt="Calgary Tower">
+            <img loading="lazy" src="images/ab/princesisland-1.jpg" alt="Prince's Island">
+            <img loading="lazy" src="images/ab/peacebridge-1.jpg" alt="Peace Bridge">
+            <img loading="lazy" src="images/ab/stephenave-1.jpg" alt="Stephen Ave">
+          </div>
+          <div class="de" style="margin-top:7px">🗼 Calgary Tower 看日落（開到 22:00）· 🌉 王子島＋和平橋黃昏散步 · 🍽️ Stephen Ave / 17 街晚餐。<b>避雷</b>：Glenbow 整修中、Studio Bell/Heritage Park 17:00 就關</div></div></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-h teal"><div class="d">8/19（三）· 班夫全日</div><div class="t">Calgary 出發 → 班夫 → 入住 Canmore</div></div>
+      <div class="day-b">
+        <div class="stop"><div class="tm">10:00</div><div class="body">
+          <div class="nm">Bow Falls 弓河瀑布 <span class="badge free">免費</span></div>
+          <div class="de">步行 10 分，清晨人少水聲大</div></div></div>
+        <div class="stop"><div class="tm">10:30</div><div class="body">
+          <div class="nm">班夫大街 <span class="badge g">逛街買 lululemon</span></div>
+          <div class="de">主街紀念品、戶外品牌、咖啡；這裡也有 lululemon 門市</div></div></div>
+        <div class="stop"><div class="tm">11:30</div><div class="body">
+          <div class="nm">硫磺山纜車 <span class="en">Banff Gondola</span> <span class="badge t">訂 8/19 場</span></div>
+          <div class="de">8 分鐘上山看六大山群，<b>務必提前網購</b>免排隊</div></div></div>
+        <div class="stop"><div class="tm">下午</div><div class="body">
+          <div class="nm">明尼萬卡湖 ＋ Two Jack 湖</div>
+          <div class="de">午餐後遊船／短走；傍晚開 15 分入住 Canmore，Grizzly Paw 晚餐</div>
+          <div class="pics">
+            <img loading="lazy" src="images/ab/gondola-1.jpg" alt="Gondola">
+            <img loading="lazy" src="images/ab/minnewanka-1.jpg" alt="Minnewanka">
+            <img loading="lazy" src="images/ab/twojack-1.jpg" alt="Two Jack">
+            <img loading="lazy" src="images/ab/canmoredt-1.jpg" alt="Canmore">
+          </div></div></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-h teal"><div class="d">8/20（四）· 露易絲湖 ＋ 冰原大道</div><div class="t">三個版本，大家投票選強度</div></div>
+      <div class="day-b">
+        <div class="stop"><div class="tm">09:00</div><div class="body">
+          <div class="nm">露易絲湖 <span class="en">Lake Louise</span></div>
+          <div class="de">城堡湖景、湖畔散步、可划船。之後上冰原大道，強度看下面投票</div>
+          <div class="pics">
+            <img loading="lazy" src="images/ab/lakelouise-1.jpg" alt="Lake Louise">
+            <img loading="lazy" src="images/ab/peyto-1.jpg" alt="Peyto">
+            <img loading="lazy" src="images/ab/bowlake-1.jpg" alt="Bow Lake">
+            <img loading="lazy" src="images/ab/columbia-1.jpg" alt="Columbia Icefield">
+          </div></div></div>
+      </div>
+    </div>
+
+    <!-- POLL: 8/20 版本 -->
+    <div class="poll" data-poll="ab820" data-max="1">
+      <div class="poll-h"><span class="em">🚗</span>8/20 冰原大道走哪個版本？</div>
+      <div class="poll-note">每人投 <b>1 個</b> · 看長輩小孩體力選</div>
+      <div class="opts">
+        <div class="opt" data-key="full"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/ab/columbia-1.jpg" alt="A">
+          <div class="obody"><div class="onm">A · 完整版<span class="en">到哥倫比亞冰原</span></div>
+          <div class="ode">開到冰原、搭冰原雪車＋天空步道（$132/人）。來回約 8–10hr，最精彩但最累</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="mid"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/ab/peyto-1.jpg" alt="B">
+          <div class="obody"><div class="onm">B · 中版<span class="en">到佩托湖折返</span></div>
+          <div class="ode">露易絲湖＋弓湖＋佩托湖就回，約大半天，輕鬆又有精華湖景</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="easy"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/ab/lakelouiseshore-1.jpg" alt="C">
+          <div class="obody"><div class="onm">C · 輕鬆版<span class="en">露易絲湖＋弓湖</span></div>
+          <div class="ode">只到弓湖就回，多留露易絲湖時間（可走六冰川步道或划船）</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+      </div>
+      <div class="poll-foot"><span id="ab820-status">載入票數中…</span><button data-refresh="ab820">🔄 更新票數</button></div>
+    </div>
+
+    <div class="note red">
+      <h4>🔔 8/21 摩蘭湖接駁 · 一定要搶票！</h4>
+      <ul>
+        <li>官方接駁來回成人 <b>$12.75</b>，reservation.pc.gc.ca，<b>各自分開訂</b>提高成功率</li>
+        <li>8/21 場的票 <b>8/19（三）台灣晚上 22:00</b> 釋出，設鬧鐘準時搶（修哥已設提醒）</li>
+        <li>搶不到就走版本 B（Johnston Canyon）</li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="day-h teal"><div class="d">8/21（五）· 彈性日</div><div class="t">看摩蘭湖搶票結果，兩個版本</div></div>
+      <div class="day-b">
+        <div class="stop"><div class="tm">全天</div><div class="body">
+          <div class="nm">摩蘭湖 或 Johnston 峽谷</div>
+          <div class="de">搶到票 → 清晨衝摩蘭湖晨光；沒搶到 → Johnston Canyon 上下瀑＋Ink Pots。投票看大家想拼哪個 ↓</div>
+          <div class="pics">
+            <img loading="lazy" src="images/ab/moraine-2.jpg" alt="Moraine">
+            <img loading="lazy" src="images/ab/parkride-1.jpg" alt="Shuttle">
+            <img loading="lazy" src="images/ab/johnston-1.jpg" alt="Johnston">
+            <img loading="lazy" src="images/ab/inkpots-1.jpg" alt="Ink Pots">
+          </div></div></div>
+      </div>
+    </div>
+
+    <!-- POLL: 8/21 版本 -->
+    <div class="poll" data-poll="ab821" data-max="1">
+      <div class="poll-h"><span class="em">🏔️</span>8/21 首選拼哪個？</div>
+      <div class="poll-note">每人投 <b>1 個</b>（最後還是看搶票結果）</div>
+      <div class="opts">
+        <div class="opt" data-key="moraine"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/ab/moraine-3.jpg" alt="A">
+          <div class="obody"><div class="onm">A · 拼摩蘭湖<span class="en">Moraine Lake 晨光</span></div>
+          <div class="ode">05:30 出發搭接駁，晨光十峰是全趟最美畫面。下午再走 Johnston 下瀑</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+        <div class="opt" data-key="johnston"><div class="check">✓</div><img class="oimg" loading="lazy" src="images/ab/johnston-2.jpg" alt="B">
+          <div class="obody"><div class="onm">B · Johnston 峽谷<span class="en">＋ Two Jack 湖</span></div>
+          <div class="ode">睡飽點，上下瀑＋Ink Pots 墨水池（4–5hr），下午 Two Jack 放空</div>
+          <div class="bar"><div class="fill"></div><span class="vt"></span><span class="tally"></span></div></div></div>
+      </div>
+      <div class="poll-foot"><span id="ab821-status">載入票數中…</span><button data-refresh="ab821">🔄 更新票數</button></div>
+    </div>
+
+    <div class="day">
+      <div class="day-h"><div class="d">8/22（六）· 飛黃刀</div><div class="t">Canmore → YYC 還車 → 飛黃刀看極光</div></div>
+      <div class="day-b">
+        <div class="stop"><div class="tm">07:00</div><div class="body">
+          <div class="nm">最晚 7:00 出發 <span class="badge r">別誤機</span></div>
+          <div class="de">Canmore → YYC 約 1.5hr，還車、WS685 11:10 起飛（黃刀班次少不能誤）</div></div></div>
+      </div>
+    </div>
+
+    <div class="h2 t"><span class="dot"></span>備用景點 · 亞伯達全都在這</div>
+    <div class="gal-intro">班夫、露易絲湖、冰原大道、Canmore、Calgary 景點全在這，行程有空檔就挑。</div>
+    <div class="gal" id="gal-ab"></div>
+
+  </div>
+</section>
+
+<!-- ═══════════ 黃刀 ═══════════ -->
+<section class="sec" id="sec-yk">
+  <div class="hero">
+    <img src="images/ab/aurora-1.jpg" alt="Yellowknife">
+    <div class="ov"><h1>黃刀鎮 Yellowknife</h1><div class="sub">8/22–8/24 · 極光之都（白天行程）</div></div>
+  </div>
+  <div class="wrap">
+    <div class="soon">
+      <span class="em">🌌</span>
+      <h3>黃刀白天行程已另做一張卡片</h3>
+      <p>晚上極光團已在地報名，白天景點＋餐廳整理在獨立卡片。<br>這裡之後會整併進來。</p>
+      <p style="margin-top:12px"><a href="https://tinyurl.com/yellowknife2026" target="_blank">👉 先看黃刀白天卡片</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 西雅圖 ═══════════ -->
+<section class="sec" id="sec-sea">
+  <div class="hero">
+    <img src="images/van/coalharbour-1.jpg" alt="Seattle">
+    <div class="ov"><h1>西雅圖 Seattle</h1><div class="sub">8/24 · Sea-Tac 過一晚</div></div>
+  </div>
+  <div class="wrap">
+    <div class="info">
+      <h3>🏨 住宿 · 轉機</h3>
+      <div class="kv"><b>住宿</b><span>Residence Inn by Marriott Seattle Sea-Tac Airport（機場旁）</span></div>
+      <div class="kv"><b>行程</b><span>8/24 黃刀飛抵 → Sea-Tac 過夜 → 8/25 飛上海</span></div>
+    </div>
+    <div class="soon">
+      <span class="em">🌲</span>
+      <h3>西雅圖景點總覽整理中</h3>
+      <p>先照舊，之後補完整（Pike Place 市場、太空針塔、水岸、波音展館等）當參考。</p>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  照片為網路搜尋所得，僅供本次家庭旅遊私人參考 · 營業時間／價格以官網為準<br>
+  投票即時同步，大家在自己手機點就好 🗳️
+</div>
+
+<script>
+/* ---------- 分頁切換 ---------- */
+const tabs=document.getElementById('tabs');
+tabs.addEventListener('click',e=>{
+  const b=e.target.closest('.tab'); if(!b)return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sec-'+b.dataset.s).classList.add('on');
+  window.scrollTo(0,0);
+});
+
+/* ---------- 備用景點相簿 ---------- */
+const VAN_GAL=[
+  ['gastown','煤氣鎮蒸汽鐘','Gastown','紅磚老街',1],['canadaplace','加拿大廣場','Canada Place','白帆碼頭夜景',1],
+  ['olympiccauldron','奧運聖火壇','Jack Poole Plaza','海港打卡',1],['lookout','溫哥華瞭望塔','Lookout','360度俯瞰',1],
+  ['vanartgallery','溫哥華美術館','Art Gallery','老法院改建',1],['robson','羅布森街','Robson St','市區購物街',1],
+  ['coalharbour','煤氣港海濱','Coal Harbour','水上飛機',1],['sunyatsen','中山公園','Chinatown','蘇州式園林',1],
+  ['scienceworld','科學世界','Science World','銀色球體地標',1],['seawall','史丹利海堤','Stanley Seawall','環騎9km',1],
+  ['totem','圖騰柱群','Brockton Point','最多人拍照',1],['prospect','Prospect Point','制高點','俯瞰獅門橋',1],
+  ['siwash','Siwash Rock','海蝕柱','原住民傳說',1],['thirdbeach','Third Beach','沙灘','看夕陽',1],
+  ['englishbay','英吉利灣','English Bay','石堆Inukshuk',1],['stanleylost','失落礁湖','Lost Lagoon','天鵝浣熊',1],
+  ['aquarium','溫哥華水族館','Aquarium','公園內',1],['granville','格蘭湖島市場','Granville Island','熟食市集',1],
+  ['falsecreek','水上巴士','False Creek','彩色小船',1],['kitsilano','Kitsilano海灘','Kits Beach','海水泳池',1],
+  ['jericho','Jericho海灘','Jericho','拍天際線',1],['spanishbanks','Spanish Banks','西區海灘','退潮走很遠',1],
+  ['moa','UBC人類學博物館','MOA','原住民圖騰',1],['greenheart','Greenheart樹冠步道','UBC植物園','離地17m',1],
+  ['ubcrose','UBC玫瑰園','Rose Garden','免費海景',1],['lynn','林恩峽谷吊橋','Lynn Canyon','免費版吊橋',1],
+  ['capilano','卡皮蘭諾吊橋','Capilano','規模最大',1],['grouse','松雞山','Grouse Mtn','纜車伐木秀',1],
+  ['deepcove','深灣','Deep Cove','峽灣健行',1],['lonsdale','Lonsdale Quay','市場','SeaBus直達',1],
+  ['seabus','SeaBus渡輪','過海12分','海景免費',1],['lighthousepark','燈塔公園','Lighthouse Park','西溫原始林',1],
+  ['cypress','Cypress觀景台','Cypress Mtn','看全市夜景',1],['qepark','白女王公園','Queen Elizabeth','採石場花園',1],
+  ['bloedel','Bloedel溫室','圓頂溫室','熱帶鳥',1],['vandusen','VanDusen植物園','迷宮花園',1],
+  ['nightmarket','列治文夜市','Night Market','龍捲風薯塔',1],['steveston','Steveston漁人碼頭','歷史漁村','船邊買海鮮',1],
+  ['flightpath','飛機公園','Flight Path Park','跑道下看降落',1],['iona','Iona Beach','長堤看夕陽',1]
+];
+const AB_GAL=[
+  ['lakelouise','露易絲湖','Lake Louise','城堡冰河湖',1],['moraine','摩蘭湖','Moraine Lake','十峰倒影·需接駁',1],
+  ['peyto','佩托湖','Peyto Lake','狼頭形寶藍',1],['bowlake','弓湖','Bow Lake','紅頂木屋',1],
+  ['columbia','哥倫比亞冰原','Columbia Icefield','冰原雪車',1],['skywalk','天空步道','Skywalk','玻璃步道',1],
+  ['johnston','強斯頓峽谷','Johnston Canyon','棧道瀑布',1],['inkpots','Ink Pots墨水池','Johnston上段','冷泉草甸',1],
+  ['gondola','硫磺山纜車','Banff Gondola','六大山群',1],['minnewanka','明尼萬卡湖','Lake Minnewanka','班夫最大湖',1],
+  ['banffave','班夫大街','Banff Ave','逛街買手信',1],['bowfalls','弓河瀑布','Bow Falls','免費·10分',1],
+  ['vermilion','朱砂湖','Vermilion Lakes','倫多山倒影',1],['twojack','Two Jack湖','黃昏最美',1],
+  ['cascade','Cascade Ponds','野餐區','有遮雨棚',1],['tunnel','Tunnel Mountain','中級登頂','俯瞰班夫鎮',1],
+  ['sulphur','硫磺山步道','Sulphur Mtn','纜車下山',1],['sixglaciers','六冰川步道','Plain of Six Glaciers','有茶屋·中級',1],
+  ['emerald','翡翠湖','Emerald Lake','划船$100/艘',1],['canoe','露易絲湖划船','Canoe','$180/hr',1],
+  ['mountrundle','倫多山','Mount Rundle','招牌倒影',1],['threesisters','三姊妹峰','Canmore','坎莫爾地標',1],
+  ['hotsprings','硫磺山溫泉','Upper Hot Springs','整修可能沒開',1],
+  ['calgarytower','Calgary Tower','卡加利塔','玻璃地板看日落',1],['studiobell','國家音樂中心','Studio Bell','17:00關',1],
+  ['princesisland','王子島公園',"Prince's Island",'河中綠洲',1],['peacebridge','和平橋','Peace Bridge','紅色螺旋橋',1],
+  ['winsport','奧林匹克公園','WinSport','往班夫順路·高空滑索',1],['seventeenthave','17街','17th Ave','美食夜生活',1],
+  ['heritagepark','歷史公園','Heritage Park','活歷史村',1],['calgaryzoo','卡加利動物園','Calgary Zoo','帶小孩',1],
+  ['stephenave','史蒂芬大道','Stephen Ave','徒步商業街',1]
+];
+function buildGal(id,dir,arr){
+  const el=document.getElementById(id);
+  el.innerHTML=arr.map(([k,n,en,de])=>`<div class="g"><img loading="lazy" src="images/${dir}/${k}-1.jpg" alt="${n}" onerror="this.style.opacity=.25"><div class="gn"><b>${n}</b><i>${en}</i><span>${de}</span></div></div>`).join('');
+}
+buildGal('gal-van','van',VAN_GAL);
+buildGal('gal-ab','ab',AB_GAL);
+
+/* ---------- 即時投票（Abacus 計數器） ---------- */
+const NS='zmcanada2026aug';
+const API='https://abacus.jasoncameron.dev';
+function ck(poll,key){return `${poll}__${key}`;}
+async function getVal(k){try{const r=await fetch(`${API}/get/${NS}/${k}`);if(!r.ok)return 0;const j=await r.json();return j.value||0;}catch(e){return 0;}}
+async function hitVal(k){try{const r=await fetch(`${API}/hit/${NS}/${k}`);const j=await r.json();return j.value||0;}catch(e){return null;}}
+function myVotes(poll){try{return JSON.parse(localStorage.getItem('vote_'+poll)||'[]');}catch(e){return [];}}
+function saveVotes(poll,arr){localStorage.setItem('vote_'+poll,JSON.stringify(arr));}
+
+async function renderPoll(pollEl){
+  const poll=pollEl.dataset.poll, max=+pollEl.dataset.max||1;
+  const opts=[...pollEl.querySelectorAll('.opt')];
+  const mine=myVotes(poll);
+  const vals=await Promise.all(opts.map(o=>getVal(ck(poll,o.dataset.key))));
+  const total=vals.reduce((a,b)=>a+b,0)||0;
+  opts.forEach((o,i)=>{
+    const pct=total?Math.round(vals[i]/total*100):0;
+    o.querySelector('.fill').style.width=pct+'%';
+    o.querySelector('.tally').textContent=vals[i]+' 票';
+    o.querySelector('.vt').textContent=pct?pct+'%':'';
+    o.classList.toggle('picked',mine.includes(o.dataset.key));
+  });
+  const st=document.getElementById(poll+'-status');
+  if(st) st.textContent=mine.length?`你投了 ${mine.length}/${max} · 共 ${total} 票`:`目前共 ${total} 票 · 換你投`;
+}
+async function vote(pollEl,opt){
+  const poll=pollEl.dataset.poll, max=+pollEl.dataset.max||1, key=opt.dataset.key;
+  let mine=myVotes(poll);
+  if(mine.includes(key)){ // 取消
+    mine=mine.filter(k=>k!==key); saveVotes(poll,mine);
+    opt.classList.remove('picked');
+    // 註：計數器無法減，取消只解除你這台的鎖，票數不回退
+    renderPoll(pollEl); return;
+  }
+  if(mine.length>=max){ alert(`這題每人最多投 ${max} 個，先點掉一個再換`); return; }
+  const v=await hitVal(ck(poll,key));
+  if(v===null){ alert('投票連線失敗，稍後再試'); return; }
+  mine.push(key); saveVotes(poll,mine);
+  renderPoll(pollEl);
+}
+document.querySelectorAll('.poll').forEach(pollEl=>{
+  pollEl.querySelectorAll('.opt').forEach(opt=>opt.addEventListener('click',()=>vote(pollEl,opt)));
+  const rb=pollEl.querySelector('[data-refresh]'); if(rb) rb.addEventListener('click',()=>renderPoll(pollEl));
+  renderPoll(pollEl);
+});
+</script>
+</body>
+</html>
