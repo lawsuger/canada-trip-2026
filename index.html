@@ -152,6 +152,35 @@ img{display:block;max-width:100%}
 .soon a{color:var(--teal);font-weight:700}
 
 .foot{text-align:center;font-size:11px;color:var(--ink-2);padding:24px 16px 8px;line-height:1.6}
+
+/* 景點可點提示 */
+.stop .pic,.stop .pics img,.g img,.opt .oimg,.ov-day .ph img,.pics img,.pic img{cursor:pointer}
+
+/* 彈窗 modal */
+.modal{position:fixed;inset:0;z-index:200;display:none;background:rgba(15,20,30,.72);
+  backdrop-filter:blur(3px);padding:0}
+.modal.on{display:block}
+.modal-in{position:absolute;left:0;right:0;bottom:0;max-height:92vh;background:var(--card);
+  border-radius:20px 20px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  animation:slideup .22s ease;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+@keyframes slideup{from{transform:translateY(30px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@media(min-width:560px){.modal-in{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);
+  width:520px;max-height:88vh;border-radius:20px;animation:none}}
+.modal-close{position:sticky;top:0;float:right;margin:10px 12px 0 0;width:34px;height:34px;border-radius:50%;
+  background:rgba(58,47,31,.72);color:#fff;border:none;font-size:19px;font-weight:700;cursor:pointer;z-index:5}
+.m-strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.m-strip::-webkit-scrollbar{display:none}
+.m-strip img{flex:0 0 100%;scroll-snap-align:center;width:100%;height:250px;object-fit:cover}
+.m-dots{text-align:center;padding:7px 0 0;font-size:10px;color:var(--ink-2)}
+.m-body{padding:14px 18px 4px}
+.m-body h3{font-size:20px;font-weight:800;line-height:1.25}
+.m-body .en{font-size:13px;color:var(--gold);font-weight:600;display:block;margin-top:2px}
+.m-body p{font-size:14px;line-height:1.7;color:var(--ink);margin-top:10px}
+.m-links{display:flex;gap:9px;padding:14px 18px 6px}
+.m-links a{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:700;padding:11px;
+  border-radius:11px;background:var(--teal-tint);color:var(--teal)}
+.m-links a.g{background:var(--gold-tint);color:var(--gold)}
+.m-hint{font-size:11px;color:var(--ink-2);text-align:center;padding:4px 18px 0}
 </style>
 </head>
 <body>
@@ -317,7 +346,7 @@ img{display:block;max-width:100%}
     </div>
 
     <div class="h2"><span class="dot"></span>備用景點 · 溫哥華全都在這</div>
-    <div class="gal-intro">行程有空檔、或投票沒選上的，都可以從這裡挑。全部有照片，點名字就知道長怎樣。</div>
+    <div class="gal-intro">👆 <b>點任何照片</b>都會跳出該景點的介紹＋更多圖片＋Google 地圖。行程有空檔、或投票沒選上的都能從這裡挑。</div>
     <div class="gal" id="gal-van"></div>
 
   </div>
@@ -483,7 +512,7 @@ img{display:block;max-width:100%}
     </div>
 
     <div class="h2 t"><span class="dot"></span>備用景點 · 亞伯達全都在這</div>
-    <div class="gal-intro">班夫、露易絲湖、冰原大道、Canmore、Calgary 景點全在這，行程有空檔就挑。</div>
+    <div class="gal-intro">👆 <b>點任何照片</b>看介紹＋更多圖片＋地圖。班夫、露易絲湖、冰原大道、Canmore、Calgary 全在這。</div>
     <div class="gal" id="gal-ab"></div>
 
   </div>
@@ -529,6 +558,16 @@ img{display:block;max-width:100%}
   照片為網路搜尋所得，僅供本次家庭旅遊私人參考 · 營業時間／價格以官網為準<br>
   投票即時同步，大家在自己手機點就好 🗳️
 </div>
+
+<!-- 景點彈窗 -->
+<div class="modal" id="attmodal"><div class="modal-in">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="m-strip" id="m-strip"></div>
+  <div class="m-dots" id="m-dots"></div>
+  <div class="m-body"><h3 id="m-name"></h3><p id="m-intro"></p></div>
+  <div class="m-links" id="m-links"></div>
+  <div class="m-hint">← 左右滑看更多照片 · 點上方空白關閉</div>
+</div></div>
 
 <script>
 /* ---------- 分頁切換 ---------- */
@@ -663,6 +702,105 @@ document.querySelectorAll('.poll').forEach(pollEl=>{
   pollEl.querySelectorAll('.opt').forEach(opt=>opt.addEventListener('click',()=>vote(pollEl,opt)));
   const rb=pollEl.querySelector('[data-refresh]'); if(rb) rb.addEventListener('click',()=>renderPoll(pollEl));
   renderPoll(pollEl);
+});
+const INTROS={
+  'gastown':'1977 年由鐘錶匠 Raymond Saunders 打造，是全球少數還在運作的蒸汽鐘之一，當年其實是為了蓋住人行道下的蒸汽排氣孔而生。每 15 分鐘用蒸汽吹奏西敏寺鐘聲、整點噴出白煙長鳴，是煤氣鎮這個溫哥華最老街區的招牌，石板路配紅磚老屋很好拍。',
+  'canadaplace':'五片白色風帆造型的屋頂是溫哥華的地標，1986 年世博會的加拿大館舊址，如今是郵輪碼頭與會議中心。館內的 FlyOver Canada 用懸吊式座椅加大螢幕帶你「飛越」全加拿大，海濱還有走一圈認識全國的 Canada Trail 步道。',
+  'olympiccauldron':'2010 溫哥華冬奧的主聖火台，就立在會議中心旁 Jack Poole 廣場的海邊，四根玻璃鋼柱撐起的水晶造型很有記憶點。背景是布拉德內灣與北岸群山，白天散步、傍晚看夕陽都適合，是奧運迷必拍的打卡點。',
+  'lookout':'位在 Harbour Centre 頂樓、離地 168 公尺的觀景台，玻璃電梯約 40 秒直達，可 360 度俯瞰史丹利公園、煤氣鎮與北岸山脈。1977 年由太空人阿姆斯壯剪綵啟用，門票當天有效，可以白天上去、傍晚再回來看夜景與夕陽。',
+  'vanartgallery':'加拿大西部規模最大的美術館，館舍是氣派的舊省級法院建築，本身就值得一看。館藏以本地畫家 Emily Carr 的作品最著名，門前的大階梯是市民集會、抗議與約會的城市客廳。',
+  'robson':'市中心最熱鬧的購物大街，國際品牌、平價服飾與各國餐廳咖啡店一路排開，人潮川流很適合逛街兼看人。往東走可接到 Robson Square 與美術館，是感受溫哥華都會氣氛最直接的一條街。',
+  'coalharbour':'介於市中心與史丹利公園之間的海濱步道，一邊是停滿遊艇的碼頭與起降的水上飛機，一邊是北岸群山倒映的平靜港灣。地勢平坦、視野開闊，是散步、慢跑與看飛機落水最舒服的一段海堤。',
+  'sunyatsen':'全球第一座在中國以外原汁原味興建的蘇州明代文人園林，1986 年開幕，由 52 位蘇州工匠用進口的太湖石、手工瓦與木雕搭建，全程不用一根釘子或電動工具。鬧中取靜的粉牆黛瓦、曲徑迴廊，是唐人街裡難得的一方江南天地。',
+  'scienceworld':'福溪盡頭那顆亮晶晶的巨型測地線圓球，是 1986 世博會留下的地標，如今是老少咸宜的互動科學館，還有巨型穹頂 OMNIMAX 劇院。入夜後整顆球點燈變色，是溫哥華最好認的夜間天際線之一。',
+  'seawall':'環繞 400 公頃史丹利公園一整圈的海濱步道（園區段約 9 公里，全市海堤全長 28 公里，號稱世界最長不間斷海濱步道），可散步、騎車、直排輪。行人與單車分道，一路是海景、原始森林與遠山，是體驗溫哥華的第一名行程。',
+  'totem':'史丹利公園 Brockton Point 上一字排開的九根圖騰柱，是全卑詩省造訪人次最高的觀光點。色彩鮮豔的原住民雕刻背後各有家族故事與神話，配上港灣與遠山當背景，是認識西北岸原民文化的入門。',
+  'prospect':'史丹利公園的制高點，正對橫跨海灣的獅門大橋與布拉德內灣，可以看著郵輪與貨船從橋下緩緩駛過。視野開闊、氣勢十足，是繞海堤時最值得停下來喘口氣、拍照的觀景台。',
+  'siwash':'矗立在海堤外海中的一根火山岩海蝕柱，頂上長著一棵孤松，已存在約三千萬年。斯闊米甚族傳說這是一位為了下一代而甘願化為石頭的父親，被立為「無私」的紀念碑，是史丹利公園最有靈魂的一景。',
+  'thirdbeach':'史丹利公園裡朝西的沙灘，被公認是全市看夕陽的最佳位置，海邊散落的漂流木就是天然座椅。夏天傍晚常有自發的鼓圈聚會，氣氛悠閒，比市區海灘更寧靜。',
+  'englishbay':'市中心最主要的城市海灘，以海面上的落日聞名，岸邊那尊石頭人 Inukshuk 是熱門地標。夏天的煙火節「Celebration of Lights」與元旦的北極熊冬泳都在這裡登場，是溫哥華人日常放空的後花園。',
+  'stanleylost':'史丹利公園入口的淡水潟湖，原本與海相通，築了堤道後成了野生動物保護區，天鵝、蒼鷺、浣熊常在此出沒。環湖是一圈平坦好走的步道，適合傍晚散步、賞鳥、看倒映在水面的城市燈火。',
+  'aquarium':'加拿大規模最大的水族館，就位在史丹利公園內，以海獺、水母與海洋生物復育救援聞名，還有 4D 劇院。是遇到下雨天或帶小孩時的最佳備案，也是了解太平洋海洋生態的好去處。',
+  'granville':'藏在格蘭湖大橋下、由舊工業區改造而成的半島市場，室內公共市場擠滿新鮮蔬果、海鮮、烘焙與各國熟食攤，還有大量手作工藝小店。廣場常有街頭藝人表演，海鷗會盯著你的食物，是吃吃喝喝、看藝術的一整天行程。',
+  'falsecreek':'福溪上那一艘艘彩虹配色的迷你渡輪，可在格蘭湖島、耶魯鎮、科學世界與 Hornby 街之間穿梭。票價便宜、貼著水面航行視角特別，是連接景點又順便遊船河的聰明選擇。',
+  'kitsilano':'當地人暱稱「Kits」的西區時髦海灘，旁邊的 Kits Pool 是全加拿大最長的戶外海水泳池（約 137 公尺、有加溫）。海面正對市區天際線與北岸群山，夏天沙排、日光浴、玩水的年輕人特別多。',
+  'jericho':'西區的海灘公園，是帆船與風浪板的重鎮，氣氛比市中心海灘悠閒許多。可以隔著海灣遠眺市區天際線，公園裡的池塘與濕地也常見水鳥，適合野餐與放空。',
+  'spanishbanks':'西區一長條的海灘，最大特色是超大的潮間帶——退潮時可以往海裡走上好幾百公尺，踩著沙洲拍照特別壯觀。人潮相對少、視野遼闊，是看夕陽與遛小孩的私房點。',
+  'moa':'UBC 校園裡的人類學博物館，由建築師 Arthur Erickson 打造的玻璃與清水混凝土建築本身就是名作。以西北岸原住民收藏聞名全球，鎮館之寶是 Bill Reid 的黃檜雕刻《渡鴉與第一批人類》，挑高玻璃大廳外就是海景與圖騰柱林。',
+  'greenheart':'UBC 植物園裡的樹冠層空中步道，一連串吊橋把你帶到離地最高約 23 公尺的老樹之間。走在搖晃的棧道上與百年花旗松平視，用完全不同的高度視角認識溫帶雨林。',
+  'ubcrose':'UBC 校園內的正式玫瑰園，隔著喬治亞海峽正對北岸山脈與海上島嶼，構圖非常上相。花季時一整片玫瑰盛開，是拍照與婚紗取景的熱門地，也是逛校園時歇腳看海的好位置。',
+  'lynn':'免費的林恩峽谷吊橋，橫跨在離溪谷約 50 公尺高的雨林之上，周邊串連瀑布、步道與夏天可以跳水消暑的「30 呎潭」。是卡皮拉諾吊橋的免費替代方案，更原始、更貼近自然。',
+  'capilano':'1889 年就有的老牌景點，主吊橋長 137 公尺、懸在卡皮拉諾河谷 70 公尺上方，走起來相當刺激。園區還有串連七座小橋、穿梭花旗松林的 Treetops 樹頂步道，以及緊貼峭壁、有玻璃地板的懸空棧道 Cliffwalk。',
+  'grouse':'號稱「溫哥華之巔」，搭 Skyride 纜車上山就能俯瞰整座城市與海灣，山頂有收容灰熊的保護區、伐木工特技秀，冬天則是滑雪場。想挑戰的人可以走以「大自然的階梯機」聞名、又陡又硬的 Grouse Grind 登山步道自己爬上去。',
+  'deepcove':'北溫東緣一座迷你海邊小鎮，可以在 Indian Arm 峽灣划獨木舟、立槳，也能健行到 Quarry Rock 眺望峽灣全景。小鎮上的 Honey\'s Doughnuts 甜甜圈是必吃，行程輕鬆、氣氛療癒。',
+  'lonsdale':'就在北溫 SeaBus 渡輪站旁的公共市場，聚集各式熟食小吃與特色商店，是搭船過海後的第一站。戶外露台正對市區天際線，買杯咖啡看海景與往來船隻很愜意。',
+  'seabus':'往返市中心 Waterfront 與北溫 Lonsdale 之間的跨海渡輪，單程約 12 分鐘，屬於大眾運輸系統（用 Compass 卡即可搭）。用一趟公車價就能橫渡布拉德內灣、把市區天際線與群山盡收眼底，CP 值超高的觀光船。',
+  'lighthousepark':'西溫一片從未被砍伐的原始花旗松森林，海邊是嶙峋的花崗岩海岬，還有 1912 年的 Point Atkinson 燈塔。步道盡頭可隔海遠眺市中心天際線，是喜歡老樹、岩岸與清幽的人會愛的地方。',
+  'cypress':'位在通往 Cypress 山的 99 號公路旁，一個把城市、海灣、獅門大橋與外海島嶼一次收進眼底的觀景停車彎，是看夕陽與夜景的經典點。冬天山上是滑雪場，也是 2010 冬奧自由式與單板項目的比賽場地。',
+  'qepark':'溫哥華市區的最高點（約海拔 152 公尺），由舊採石場改造成下沉式的採石花園，四季花木扶疏，還能俯瞰市區與北岸群山。園內有 Bloedel 溫室，也是全市最熱門的婚紗與家庭合照地點之一。',
+  'bloedel':'座落在白女王公園山頂的圓頂熱帶溫室，恆溫恆濕的穹頂下種了 500 多種植物，還放養上百隻自由飛翔的鸚鵡與熱帶鳥。冬天想躲進溫暖綠意、近距離看鮮豔小鳥時特別值得一去。',
+  'vandusen':'占地 22 公頃的植物園，依主題規劃各具特色的花園區，最著名的是北美少見的伊莉莎白式綠籬迷宮。園內有湖有橋，冬天還會化身成燈海的「Festival of Lights」，一年四季各有看頭。',
+  'nightmarket':'號稱北美規模最大的夜市，夏季週末在列治文登場，上百個攤位主打亞洲街頭小吃，還有遊戲攤與燈籠布置。地處華人聚集的列治文，逛起來熟悉又熱鬧，是想念亞洲夜市味道時的解方。',
+  'steveston':'列治文的歷史漁村，最大亮點是能直接在碼頭邊向漁船買剛上岸的新鮮海鮮。這裡有歷史古蹟喬治亞海灣罐頭工廠、也是影集《童話小鎮》的取景地，配上一份現炸的炸魚薯條就很完整。',
+  'flightpath':'就位在溫哥華機場降落航道正下方的小公園，飛機幾乎是貼著頭頂轟隆隆落地，震撼感十足。設有觀景平台與可收聽塔台通話的喇叭，是航空迷與帶小孩看飛機的私房免費景點。',
+  'iona':'位在菲沙河出海口、緊鄰機場的區域公園，一條長長的堤道可以一路走進海峽深處。這裡是候鳥遷徙的重要棲地、賞鳥天堂，人少、天空遼闊，也是看夕陽的清幽去處。',
+  'chinatownmillennium':'矗立在片打街上的唐人街千禧門，2002 年落成，是溫哥華華人社區的精神地標，飛簷斗拱、金碧輝煌。它標記著北美其中一個最古老唐人街的入口，也是拍照留念、感受在地華埠歷史的起點。',
+  'lakelouise':'洛磯山脈最經典的冰川湖，湖水因冰河研磨的岩粉而呈現不真實的松石綠，正對面就是維多利亞冰川與費爾蒙城堡飯店。清晨無風時湖面如鏡，是全加拿大被拍最多的一景，湖畔還有多條通往茶屋的步道可延伸健行。',
+  'moraine':'藏在十峰谷裡的寶石藍湖泊，湖水顏色比露易絲湖更濃更藍，曾登上舊版加幣 20 元鈔票背面，站上 Rockpile 岩堆制高點就是那個經典角度。要注意 2023 年起私家車已全面禁入，只能搭 Parks Canada 接駁車或觀光巴士進來，且通常六月才開放。',
+  'peyto':'位在冰原大道 Bow Summit 觀景台下方的高山湖，湖形被說像一顆狼頭，盛夏融雪帶入大量冰粉時藍得最誇張。從停車場走一小段上坡即可俯瞰，是冰原大道沿線最不能錯過的一站。',
+  'bowlake':'冰原大道旁的弓河源頭湖，背後就是 Crowfoot 冰川，湖畔紅屋頂的 Num-Ti-Jah Lodge 是招牌地標。相較露易絲湖人潮少很多，可以安靜地沿湖邊散步拍冰川倒影。',
+  'columbia':'橫跨班夫與傑士伯交界、洛磯山脈最大的冰原，最著名的體驗是搭乘巨輪雪車 Ice Explorer 開上阿薩巴斯卡冰川親手觸摸萬年冰。這裡是北美少數能開車輕鬆抵達的冰川之一，也是冰原大道的高潮。',
+  'skywalk':'懸在 Sunwapta 峽谷上方約 280 公尺的弧形玻璃地板步道，站上去等於腳下懸空、正對群峰與冰川。通常與哥倫比亞冰原冰川行程搭售，適合喜歡刺激視角的人。',
+  'johnston':'沿峽谷岩壁架設懸空棧道的熱門健行路線，走到下瀑布約 1.1 公里、上瀑布約 2.7 公里，難度低、風景卻很有戲劇性。夏天人潮多、冬天則變成攀冰勝地，建議一早出發避開人群。',
+  'inkpots':'從強斯頓峽谷上瀑布再往上走約 3 公里，會抵達一片開闊草原上的礦泉小池群，池底湧泉讓水呈現青綠色並不斷冒著細沙。願意多走一段的人可以甩開大半觀光客，享受更原始的山谷風景。',
+  'gondola':'搭纜車約八分鐘登上硫磺山頂，山頂有木棧道通往 Sanson Peak 氣象站，可一次盡收六座山脈與班夫小鎮的全景。體力好的人也可以走步道上山、纜車下山省一趟票錢。',
+  'minnewanka':'班夫國家公園最大的湖，長約 28 公里，原住民稱之為「精靈之水」，可搭遊船深入峽灣聽湖底沉沒鬼鎮的故事。湖邊有野餐與健行步道，也常見大角羊出沒。',
+  'banffave':'班夫小鎮的主街，兩側集結餐廳、outdoor 品牌與紀念品店，街道盡頭正對氣勢磅礡的 Cascade Mountain，是明信片級的取景點。逛街、吃飯、補給裝備都在這條街上解決，夜裡氣氛也很熱鬧。',
+  'bowfalls':'位在費爾蒙班夫溫泉城堡飯店下方的寬幅瀑布，水量大、氣勢足，走幾步就到、不用爬山。這裡是 1954 年瑪麗蓮夢露電影《大江東去》的取景地，觀景台視野正對倫多山。',
+  'vermilion':'緊鄰班夫小鎮的淺水濕地湖群，是拍倫多山日出日落倒影的頭號地點，清晨無風時整片山影落在水面美到不真實。沿岸也常有麋鹿與水鳥，開車幾分鐘就到，適合早起獵光的人。',
+  'twojack':'明尼萬卡湖旁的小湖，以倫多山倒影聞名，人潮比大湖少、氣氛更靜謐，是攝影師偏愛的私房點。湖邊有露營區，很適合傍晚來坐著看山看水。',
+  'cascade':'由幾座小水塘與木橋組成的野餐區，背景正對 Cascade Mountain，草地開闊、停車方便，是全家帶小孩放風的輕鬆去處。不用健行也能拍到有山有水的照片。',
+  'tunnel':'班夫鎮內的迷你山頭，原住民稱作「沉睡的水牛」，來回約 4.6 公里、爬升不到 300 公尺，是鎮上最容易攻頂的觀景步道。山頂可俯瞰弓河河谷與倫多山，適合當熱身或黃昏散步。',
+  'sulphur':'不搭纜車也能登頂硫磺山的健行路線，約 5.5 公里之字形上坡、爬升七百多公尺，抵達山頂後可以憑纜車票或門票輕鬆坐纜車下山。想省纜車上行費、又想靠自己雙腳登頂的人首選。',
+  'sixglaciers':'從露易絲湖畔起登的經典步道，沿湖邊繞行後深入山谷，可近距離仰望維多利亞冰川與周邊六條冰川。路線盡頭有座百年歷史的茶屋，走累了正好點杯熱茶配景色，來回約 14 公里。',
+  'emerald':'位在鄰近的優鶴國家公園，是園內最大的湖，湖水碧綠、四周被山環抱，湖畔的 Emerald Lake Lodge 木屋氣氛絕佳。可以租獨木舟下水，或沿約 5 公里平緩環湖步道走一圈，人潮通常比班夫這側少。',
+  'canoe':'在露易絲湖松石綠的湖面上划一艘紅色獨木舟，是洛磯山脈最招牌的體驗畫面，紅船與綠水的對比怎麼拍都好看。租船處就在城堡飯店下方湖畔，建議一早或傍晚人少時下水。',
+  'mountrundle':'橫亙在班夫與坎摩爾之間的招牌山，一側陡峭、一側斜滑的傾斜岩層是它最好認的特徵，也是無數風景照的背景主角。從朱砂湖、Two Jack 湖看它的倒影最經典。',
+  'threesisters':'坎摩爾鎮的地標三連峰，由大、中、小三座山頭並列組成，暱稱分別對應信、望、愛，日出時被染成金紅色特別動人。是坎摩爾最好認的天際線，鎮上多處與湖邊都能取到好角度。',
+  'hotsprings':'海拔上號稱加拿大最高的天然溫泉浴池，泡在熱湯裡就能直接仰望倫多山群峰，尤其秋冬熱氣蒸騰時氛圍最好。走完一天步道來這裡放鬆雙腿，是班夫的經典收尾。',
+  'calgarytower':'卡加利市中心 191 公尺高的地標塔，觀景台設有玻璃地板可直接俯視腳下街道，天氣好時遠方洛磯山脈一覽無遺。塔頂還有一間旋轉餐廳，可以邊用餐邊看城市 360 度緩緩轉動。',
+  'studiobell':'位在東村、造型前衛的國家音樂中心，館內收藏大量珍稀樂器與加拿大音樂名人堂、詞曲創作名人堂，互動展區還能讓你親手玩音樂。喜歡音樂或建築的人會逛得很過癮。',
+  'princesisland':'弓河中央的都市綠洲小島，緊鄰卡加利市中心，有步道、草坪與河景，夏天常舉辦民謠音樂節等各種活動。適合野餐、慢跑或散步，是市區裡難得的放鬆去處。',
+  'peacebridge':'由西班牙名建築師 Calatrava 設計、橫跨弓河的紅白色螺旋狀行人橋，2012 年啟用後迅速成為卡加利的打卡地標。造型俐落、夜間打燈更美，很適合散步過河順道拍照。',
+  'winsport':'1988 年卡加利冬季奧運的比賽場地，如今保留跳台滑雪塔，夏天可玩滑索、山地自行車與雪橇滑道，冬天則能滑雪。適合想體驗奧運級刺激項目、又離市區很近的訪客。',
+  'seventeenthave':'卡加利最熱鬧的餐飲夜生活街區，暱稱「紅哩路」，密集分布餐廳、酒吧、咖啡與特色小店。想吃好料、喝一杯、感受城市夜晚氣氛，來這條街準沒錯。',
+  'heritagepark':'號稱加拿大最大的活歷史博物館，重現十九世紀至戰前的西部小鎮風貌，工作人員穿著古裝、蒸汽火車與明輪船實際運轉。走一圈像穿越回百年前，很適合帶全家人來慢慢逛。',
+  'calgaryzoo':'加拿大數一數二的動物園，亮點包括模擬本地生態的 Canadian Wilds、企鵝館與非洲區的長頸鹿、大猩猩等，園區還設有史前恐龍公園。佔地大、動線好，是遛小孩一整天的好選擇。',
+  'stephenave':'卡加利市中心的行人徒步商業街，兩側保留大量歷史砂岩建築、被列為國家歷史遺址，白天上班族湧入吃午餐、傍晚變身餐酒聚集地。逛街、用餐、看老建築一次滿足。',
+};
+const NAMES={}; [...VAN_GAL,...AB_GAL].forEach(a=>{NAMES[a[0]]=[a[1],a[2]];});
+const _modal=document.getElementById('attmodal');
+function closeModal(){_modal.classList.remove('on');document.body.style.overflow='';}
+_modal.addEventListener('click',e=>{if(e.target===_modal)closeModal();});
+function mDots(){const s=document.getElementById('m-strip');document.getElementById('m-dots').textContent=s.children.length>1?('共 '+s.children.length+' 張 · 左右滑看'):'';}
+function openModal(dir,slug){
+  const nm=NAMES[slug]||[slug,''];
+  document.getElementById('m-name').innerHTML=nm[0]+(nm[1]?(' <span class="en">'+nm[1]+'</span>'):'');
+  document.getElementById('m-intro').textContent=INTROS[slug]||'（介紹待補）';
+  const strip=document.getElementById('m-strip'); strip.innerHTML='';
+  for(let i=1;i<=6;i++){const img=document.createElement('img');img.src='images/'+dir+'/'+slug+'-'+i+'.jpg';
+    img.onerror=function(){img.remove();mDots();};img.onload=mDots;strip.appendChild(img);}
+  const q=encodeURIComponent((nm[1]||nm[0])+' '+(dir==='van'?'Vancouver':'Canada'));
+  document.getElementById('m-links').innerHTML=
+    '<a class="g" href="https://www.google.com/search?tbm=isch&q='+q+'" target="_blank" rel="noopener">🔍 更多照片</a>'+
+    '<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">📍 Google 地圖</a>';
+  _modal.classList.add('on'); document.body.style.overflow='hidden';
+}
+document.body.addEventListener('click',function(e){
+  const img=e.target.closest('.g img, .stop .pic img, .stop .pics img');
+  if(!img)return;
+  const m=(img.getAttribute('src')||'').match(/images\/(van|ab)\/([a-z0-9]+)-\d+\.jpg/i);
+  if(m) openModal(m[1],m[2]);
 });
 </script>
 </body>
